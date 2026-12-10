@@ -1,38 +1,23 @@
 import sys
-from pathlib import Path
 from datetime import date
+from pathlib import Path
 
-sys.path.insert(
-    0, str(Path(__file__).resolve().parents[1] / "src")
-)
-
-from providers.yahoo_provider import (
-    fetch_yahoo_prices,
-    YAHOO_SYMBOLS
-)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from analytics import (
     align_series,
+    calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
-    calculate_base_100
 )
+from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 
-keys = {
-    "date", "ticker", "open", "high",
-    "low", "close", "volume"
-}
+keys = {"date", "ticker", "open", "high", "low", "close", "volume"}
 
 series = {}
 
 for ticker in ["AAPL", "SP500"]:
-
-    rows = fetch_yahoo_prices(
-        YAHOO_SYMBOLS[ticker],
-        ticker,
-        period="1mo",
-        interval="1d"
-    )
+    rows = fetch_yahoo_prices(YAHOO_SYMBOLS[ticker], ticker, period="1mo", interval="1d")
 
     assert rows, f"No market data for {ticker}"
 
@@ -65,9 +50,6 @@ print("Lookback: 1 month")
 print("Interval: Daily")
 print(f"AAPL return: {ar:+.2f}%")
 print(f"SP500 return: {br:+.2f}%")
-print(
-    f"Relative performance: "
-    f"{calculate_relative_performance(ar, br):+.2f} pts"
-)
+print(f"Relative performance: {calculate_relative_performance(ar, br):+.2f} pts")
 
 print("All Yahoo validations passed.")

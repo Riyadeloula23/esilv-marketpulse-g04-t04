@@ -1,35 +1,28 @@
-
-import sys
 import math
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from legacy_td07 import load_prices, normalize_price_row
-from legacy_td07 import load_instruments, filter_prices
-
 from analytics import (
     align_series,
+    build_base_100_comparison,
+    build_comparison_rows,
+    calculate_base_100,
+    calculate_best_worst_return,
+    calculate_daily_returns,
     calculate_period_return,
     calculate_relative_performance,
-    calculate_base_100,
-    calculate_daily_returns,
-    calculate_best_worst_return,
-    build_comparison_rows,
-    build_base_100_comparison
 )
+from legacy_td07 import filter_prices, load_instruments, load_prices, normalize_price_row
 
 # Load and normalize data
 prices = [normalize_price_row(row) for row in load_prices()]
 instruments = load_instruments()
 
-instrument = filter_prices(
-    prices, instruments["instrument"]["ticker"]
-)
+instrument = filter_prices(prices, instruments["instrument"]["ticker"])
 
-benchmark = filter_prices(
-    prices, instruments["benchmark"]["ticker"]
-)
+benchmark = filter_prices(prices, instruments["benchmark"]["ticker"])
 
 instrument, benchmark = align_series(instrument, benchmark)
 

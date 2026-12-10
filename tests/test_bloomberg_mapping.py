@@ -1,12 +1,10 @@
 import unittest
 from pathlib import Path
 
-class TestBloombergMapping(unittest.TestCase):
 
+class TestBloombergMapping(unittest.TestCase):
     def setUp(self):
-        self.mapping = Path(
-            "docs/BLOOMBERG_FIELD_MAPPING.md"
-        ).read_text()
+        self.mapping = Path("docs/BLOOMBERG_FIELD_MAPPING.md").read_text()
 
     def test_instrument_identifiers(self):
         self.assertIn("AAPL US Equity", self.mapping)
@@ -17,10 +15,8 @@ class TestBloombergMapping(unittest.TestCase):
         self.assertIn("SP500", self.mapping)
 
     def test_access_mode(self):
-        self.assertTrue(
-            "LIVE" in self.mapping
-            or "APPROVED_SAMPLE" in self.mapping
-        )
+        self.assertTrue("LIVE" in self.mapping or "APPROVED_SAMPLE" in self.mapping)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -7,7 +7,6 @@ from analytics import align_series
 
 
 class TestObservationOrder(unittest.TestCase):
-
     def test_sorted_dates(self):
         instrument = [
             {"date": "2026-09-03", "close": 260},
