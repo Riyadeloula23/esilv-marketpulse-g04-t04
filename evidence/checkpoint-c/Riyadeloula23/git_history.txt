@@ -1,0 +1,74 @@
+4b4777f Add team dashboard proof
+47d8caa Merge pull request #9 from Riyadeloula23/feature/recover-individual-evidence
+b842a6e Merge remote-tracking branch 'origin/Jaafar_Chagaf' into feature/recover-individual-evidence
+2af9755 Merge remote-tracking branch 'origin/docs/testing-guide' into feature/recover-individual-evidence
+b2625dd Merge remote-tracking branch 'origin/ACAPIT04' into feature/recover-individual-evidence
+7e91d4f Merge pull request #8 from Riyadeloula23/feature/riyad-final-validation
+1f87b1f Merge branch 'main' into feature/riyad-final-validation
+3e5a252 Merge pull request #7 from Riyadeloula23/feature/final-integration
+264074e Merge pull request #5 from Riyadeloula23/test/armand-observation-dates
+c045eda ci: automate MarketPulse testing pipeline
+80fa96d docs: explain MarketPulse financial methodology
+326ae2a test: verify market alignment integrity
+98f6cd9 test: validate financial return precision
+229d98b docs: document final MarketPulse application architecture
+cc4050d test: verify terminal and shared financial snapshot consistency
+8cdcd22 test: validate alignment integrity and empty datasets
+8afd5e7 Merge remote-tracking branch 'origin/test/jaafar-date-alignment' into feature/final-integration
+b465aa6 Merge remote-tracking branch 'origin/test/armand-observation-dates' into feature/final-integration
+404d455 Merge pull request #6 from Riyadeloula23/feature/jaafar-contributions
+978aaa7 test: ensure application import safety
+efa566e test: verify financial snapshot consistency
+1cdff1b test: validate negative and neutral financial performance
+f9133c4 docs: add reproducible installation and validation guide
+26b5fcd test: validate functional Dash application endpoints
+a20a0bb fix: unify terminal and dashboard financial snapshot
+663404a test: verify Bloomberg mapping documentation
+7705553 test: validate remote Yahoo instrument and benchmark data
+79f5374 build: add reproducible project validation script
+09b4052 test: handle missing and non-overlapping market dates
+f841c20 test: validate CSV and JSON market data
+d34454e test: validate CSV and JSON market sample data
+ac2a692 docs: complete MarketPulse final release documentation
+03736ba Merge remote-tracking branch 'origin/feature/dash-dashboard' into feature/final-integration
+8db5a46 Merge remote-tracking branch 'origin/feature/bloomberg-provider' into feature/final-integration
+d456007 Merge remote-tracking branch 'origin/docs/bloomberg-mapping' into feature/final-integration
+5db7a80 Merge remote-tracking branch 'origin/test/yahoo-benchmark' into feature/final-integration
+5cf8f30 feat: validate MarketPulse dashboard integration
+98ebbb5 feat: integrate Bloomberg market snapshot and validation
+de17f5d docs: validate Bloomberg canonical field mapping
+75eaa27 test: validate Yahoo Finance benchmark
+8f3ebb1 fix: restore TD07 compatibility and validation tests
+b8b9cde docs: add MarketPulse testing guide
+b0bde8b test: validate chronological observation dates
+965833d feat: add Bloomberg provider boundary
+5286268 docs: map Bloomberg stage to MarketPulse
+f084134 Merge pull request #4 from Riyadeloula23/feature/yahoo-provider
+0016a90 feat: add Yahoo Finance provider
+cb02b53 Merge pull request #3 from Riyadeloula23/feature/td07-personal-contribution
+8da91f7 Merge pull request #1 from Riyadeloula23/riyad_belaghlideloula
+06d8c68 Merge branch 'main' into riyad_belaghlideloula
+e4c432f feat: add TD07 optional analytics and validation tests
+f5ba967 Complete TD07 analytics implementation
+bdc341b Merge pull request #2 from Riyadeloula23/feature/market-comparison
+a335ca2 feat: add reusable market comparison analytics
+6e97273 TD02 - Main dans evidence
+561dcb6 Archive TD02 in evidence and restore original main.py
+b0bbd02 Merge remote-tracking branch 'origin/main' into riyad_belaghlideloula
+9a29763 TD02 - Python CSV JSON
+6ade46a Complete TD02 MarketPulse
+841b294 Rendu 3
+10d0e63 Mise à jour des fichiers d'équipe
+274ec4a td_01
+738eab9 Ajout des fichiers TD01
+1be29a1 file renamed
+bdf0812 Add notebook
+e777617 docs: add Linux basics evidence
+c65256a docs: complete documentation challenge
+3437e3e Init group 04
+01b9bcb Update Labs
+92257f9 Adde labs 1 & 2
+67febbb Labs1&2
+ba5c9f4 Update Readme
+9fd6c8a Update Readme
+bfb94a6 init projecttemplate
