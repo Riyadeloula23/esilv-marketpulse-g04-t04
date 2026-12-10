@@ -1,14 +1,14 @@
 import csv
 import json
 import unittest
-from pathlib import Path
 from datetime import date
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "sample"
 
-class TestSampleData(unittest.TestCase):
 
+class TestSampleData(unittest.TestCase):
     def test_instruments(self):
         with open(DATA / "instruments.json") as f:
             self.assertTrue(json.load(f))
@@ -26,6 +26,7 @@ class TestSampleData(unittest.TestCase):
     def test_files(self):
         self.assertTrue((DATA / "prices.csv").is_file())
         self.assertTrue((DATA / "instruments.json").is_file())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
