@@ -10,10 +10,9 @@
 |---|---|
 | Riyad Belaghlid | [@Riyadeloula23](https://github.com/Riyadeloula23) |
 | Armand Capitini | [@ACAPIT04](https://github.com/ACAPIT04) |
-| Jaafar — full name to confirm | [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10) |
+| Jaafar Chagaf | [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10) |
 
-Armand's name is recorded in existing commits adding his checkpoint evidence.
-Jaafar's full name still needs confirmation before final submission.
+Member names confirmed by the team on 24 December 2026.
 
 ## Common market contract
 

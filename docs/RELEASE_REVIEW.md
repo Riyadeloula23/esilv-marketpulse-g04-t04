@@ -83,10 +83,9 @@ A screenshot being present does not establish that its contents satisfy the cont
 
 ## Team actions before assessment
 
-1. Confirm the remaining full name in [TEAM.md](../TEAM.md).
-2. Review this change as a team; each member must understand their submitted work.
-3. Capture missing evidence from actual work and running applications.
-4. Verify genuine individual PR and peer-review attribution.
-5. Update checkpoint READMEs and run `python scripts/check_evidence.py`.
-6. Rehearse the [demonstration](DEMO_GUIDE.md).
+1. Review this change as a team; each member must understand their submitted work.
+2. Capture missing evidence from actual work and running applications.
+3. Verify genuine individual PR and peer-review attribution.
+4. Update checkpoint READMEs and run `python scripts/check_evidence.py`.
+5. Rehearse the [demonstration](DEMO_GUIDE.md).
 
