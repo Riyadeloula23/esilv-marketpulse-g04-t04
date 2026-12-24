@@ -1,0 +1,32 @@
+# Evidence status — 24 December 2026
+
+File placement follows [the official contract](../docs/04_CHECKPOINTS_AND_EVIDENCE.md). The repository now has the nine individual checkpoint directories and READMEs.
+
+| Student | Checkpoint | PNG files present | Required files still missing |
+|---|---|---|---|
+| Riyadeloula23 | [A](checkpoint-a/Riyadeloula23/README.md) | 0/3 | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
+| Riyadeloula23 | [B](checkpoint-b/Riyadeloula23/README.md) | 4/4 | None by filename |
+| Riyadeloula23 | [C](checkpoint-c/Riyadeloula23/README.md) | 4/4 | None by filename |
+| ACAPIT04 | [A](checkpoint-a/ACAPIT04/README.md) | 0/3 | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
+| ACAPIT04 | [B](checkpoint-b/ACAPIT04/README.md) | 4/4 | None by filename |
+| ACAPIT04 | [C](checkpoint-c/ACAPIT04/README.md) | 3/4 | `04_reproducible_run.png` |
+| Jaafar1234-LM10 | [A](checkpoint-a/Jaafar1234-LM10/README.md) | 0/3 | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
+| Jaafar1234-LM10 | [B](checkpoint-b/Jaafar1234-LM10/README.md) | 3/4 | `02_code_review.png` |
+| Jaafar1234-LM10 | [C](checkpoint-c/Jaafar1234-LM10/README.md) | 4/4 | None by filename |
+
+**11 required screenshots remain absent:** nine foundation captures (three per student), Jaafar’s performed code-review capture, and Armand’s clean reproducible-run capture.
+
+## Content checks beyond filenames
+
+- Jaafar’s existing `checkpoint-c/Jaafar1234-LM10/04_reproducible_run.png` only contains success messages and must be redone with actual commands and runtime evidence.
+- The historical dashboard/terminal captures predate the quality changes. Refresh final application captures for the version being submitted.
+- Armand’s PR #9 approval is real but has no explanatory review body. His own late-stage PR #5 has no submitted peer review in the recorded history.
+- The READMEs describe technical difficulties grounded in the linked contributions. Each student must be able to explain their implementation and execution steps.
+
+## Checks
+
+`python scripts/check_evidence.py` checks filenames, non-empty READMEs and PNG signatures. It deliberately exits with status 1 while required files are missing. Passing the code tests does not complete this assessment package.
+
+## Recovered evidence
+
+Two existing comparison images were moved unchanged to the required B/04 locations. Complete live screenshots of historical PRs #3, #4, #5, #6 and #9, plus Armand’s existing approval, replace cropped views or fill missing PR/review captures. JPEG originals and superseded captures are retained under `supplementary/<GitHub username>/`. All JPEG-to-PNG conversions preserve decoded pixels exactly. See [provenance](PROVENANCE.md).
