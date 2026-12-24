@@ -1,35 +1,45 @@
-# MarketPulse Financial Methodology
+# Financial methodology
 
-## Instrument and benchmark
+## Scope
 
-- Instrument: Apple (AAPL)
-- Benchmark: S&P 500 (SP500)
-- Lookback: one month
-- Frequency: daily
+Compare Apple (AAPL) with the S&P 500 (canonical SP500, Yahoo symbol ^GSPC).
+Both use one month of daily observations and the same common date intersection.
 
-## Period return
+## Calculations
 
-Return = (final close / initial close - 1) * 100
+| Indicator | Formula | Interpretation |
+|---|---|---|
+| Period return | (P_last / P_first − 1) × 100 | Percentage price change |
+| Base 100 | (P_t / P_first) × 100 | Comparable evolution from 100 |
+| Relative performance | R_instrument − R_benchmark | Spread in percentage points |
 
-## Relative performance
+For example, +6.48% versus +2.15% gives approximately +4.33 **percentage points**,
+not a +4.33% relative growth ratio. The exact difference is calculated before
+rounding either return.
 
-Relative performance = instrument return - benchmark return
+## Data handling
 
-The result is expressed in percentage points.
+- Normalize complete OHLCV observations before analysis.
+- Reject invalid/duplicate dates and non-finite or non-positive prices.
+- Sort and retain only dates common to both series.
+- Use the first and last **common** closes for both returns.
+- Require two common observations in the application.
+- Never fill absent market observations or combine providers within a snapshot.
+- Keep full precision until terminal/chart presentation.
 
-## Base-100 comparison
+## Sample and external data
 
-Base 100 = current close / initial close * 100
+The Bloomberg-stage APPROVED_SAMPLE is the instructor-approved fallback fixture,
+with illustrative values from 1–30 September 2026. It is not certified Bloomberg
+historical output and is not live Bloomberg connectivity.
 
-Both series start at 100 on their first common date.
+Yahoo requests `period="1mo"`, `interval="1d"`, `auto_adjust=False`.
+Only Close-based price performance is measured; dividends are not reinvested.
+Do not interpret the result as total shareholder return.
 
-## Date alignment
+A one-month Yahoo request describes the provider lookback. The actual aligned
+date range and observation count are displayed and may be narrower.
 
-Only common observation dates are retained.
-
-## Limitations
-
-Historical performance does not predict future returns.
-
-APPROVED_SAMPLE represents teaching reference data,
-not live Bloomberg connectivity.
+Daily observations are historical data, not a real-time feed. Historical
+performance does not predict future returns. There is no trading advice or
+risk model in the common CORE.

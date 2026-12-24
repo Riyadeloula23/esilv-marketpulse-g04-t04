@@ -1,526 +1,139 @@
-# ESILV MarketPulse
+# MarketPulse — G04 / T04
 
-<p align="center">
-  <img
-    src="https://www.itii-pdl.com/wp-content/uploads/2024/11/logo_esilv_couleur.jpg?ver=1733410620"
-    alt="ESILV - De Vinci Higher Education"
-    width="100"
-  />
-</p>
+A Python application comparing **Apple (AAPL)** with the **S&P 500 (SP500)** over
+one month of daily observations. Both the terminal and the Dash dashboard consume
+one shared application snapshot.
 
-[![Course: MESIFI472326](https://img.shields.io/badge/course-MESIFI472326-1f6feb.svg)](docs/06_TD_SEQUENCE_AND_LEARNING_PATH.md)
-[![ESILV A4](https://img.shields.io/badge/ESILV-A4-111827.svg)](docs/00_MARKETPULSE_FUNCTIONAL_CONTRACT.md)
-[![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg)](https://www.python.org/)
-[![Labs](https://img.shields.io/badge/labs-12-2ea44f.svg)](docs/labs/README.md)
-[![TD](https://img.shields.io/badge/TD-18h-orange.svg)](docs/06_TD_SEQUENCE_AND_LEARNING_PATH.md)
-[![Status](https://img.shields.io/badge/status-baseline%20ready-success.svg)](docs/16_TEACHING_BASELINE_RELEASE.md)
+Built for ESILV A4 · MESIFI472326 · Python, Git, Linux.
 
-**MarketPulse** is the progressive teaching project for the **ESILV A4 - Python, Git, Linux** module.
+## Quick start
 
-> Acquire market data from several provider stages, normalize it to one canonical contract, compare one instrument with its benchmark, then expose the same application result through the terminal and a Dash dashboard.
-
-### ⚡ Languages and Tools
-
-<p align="center">
-  <a href="https://www.python.org/" target="_blank" rel="noreferrer" title="Python">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/>
-  </a>
-  <a href="https://git-scm.com/" target="_blank" rel="noreferrer" title="Git">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="git" width="40" height="40"/>
-  </a>
-  <a href="https://github.com/" target="_blank" rel="noreferrer" title="GitHub">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="github" width="40" height="40"/>
-  </a>
-  <a href="https://www.kernel.org/" target="_blank" rel="noreferrer" title="Linux">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/>
-  </a>
-  <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer" title="Bash">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bash/bash-original.svg" alt="bash" width="40" height="40"/>
-  </a>
-  <a href="https://finance.yahoo.com/" target="_blank" rel="noreferrer" title="Yahoo Finance / yfinance">
-    <img src="https://logos-world.net/wp-content/uploads/2020/10/Yahoo-Emblem.png" alt="yahoo" width="40" height="40"/>
-  </a>
-  <a href="https://dash.plotly.com/" target="_blank" rel="noreferrer" title="Dash">
-    <img src="https://img.shields.io/badge/Dash-008DE5?logo=plotly&amp;logoColor=white" alt="dash" height="40"/>
-  </a>
-  <a href="https://plotly.com/python/" target="_blank" rel="noreferrer" title="Plotly">
-    <img src="https://cdn.simpleicons.org/plotly/3F4F75" alt="plotly" width="40" height="40"/>
-  </a>
-  <a href="https://www.bloomberg.com/professional/" target="_blank" rel="noreferrer" title="Bloomberg">
-    <img src="https://img.shields.io/badge/Bloomberg-000000?logo=bloomberg&amp;logoColor=white" alt="bloomberg" height="40"/>
-  </a>
-</p>
-
-## What students build
-
-MarketPulse starts deliberately small and evolves across 12 practical labs.
-
-The common business model is:
-
-```text
-1 Instrument
-+
-1 Benchmark
-+
-1 Provider
-+
-1 Historical Window
-+
-1 Interval
-+
-Performance Comparison
-```
-
-CORE defaults:
-
-```text
-Instrument : AAPL - Apple Inc.
-Benchmark  : S&P 500
-Lookback   : 1 month
-Interval   : Daily
-```
-
-The provider progression is:
-
-```text
-CSV / JSON
-    |
-    v
-Yahoo Finance
-    |
-    v
-Bloomberg stage
-    |
-    v
-Canonical Market Data
-    |
-    v
-Shared Analytics
-    |
-    v
-Application Snapshot
-    |
-    +----------------+
-    |                |
-    v                v
-Terminal            Dash
-```
-
-## Core analytical contract
-
-The required financial concepts stay intentionally small:
-
-```text
-period return
-+
-base-100 normalization
-+
-relative performance
-```
-
-Daily returns, volume analysis and richer quantitative indicators are optional extensions.
-
-The central business question is:
-
-> Is the selected instrument outperforming or underperforming its benchmark over the same period and frequency?
-
-See [the functional contract](docs/00_MARKETPULSE_FUNCTIONAL_CONTRACT.md).
-
-## Application architecture
-
-The frozen 18-hour CORE Python structure is:
-
-```text
-src/
-├── main.py
-├── analytics.py
-├── dashboard.py
-└── providers/
-    ├── __init__.py
-    ├── yahoo_provider.py
-    └── bloomberg_provider.py
-```
-
-Responsibilities:
-
-```text
-providers/
-=
-provider-specific acquisition
-+
-normalization to canonical rows
-
-analytics.py
-=
-alignment
-+
-period return
-+
-base 100
-+
-relative performance
-
-main.py
-=
-application orchestration
-+
-build_market_snapshot(...)
-+
-terminal presentation
-
-dashboard.py
-=
-Dash presentation
-+
-snapshot consumption
-```
-
-The application result shared by terminal and Dash is defined in [the snapshot contract](docs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md).
-
-The design principle is:
-
-```text
-Acquire once
-normalize once
-calculate once
-present many times
-```
-
-## Canonical runtime
-
-Terminal:
+Use **Python 3.12**. From the repository root:
 
 ```bash
+git clone https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04.git
+cd esilv-marketpulse-g04-t04
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python src/main.py
-```
-
-Dashboard, introduced in TD11:
-
-```bash
 python src/dashboard.py
 ```
 
-These are the two canonical CORE runtime commands.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+Open [http://127.0.0.1:8050](http://127.0.0.1:8050).
+In Codespaces, open the forwarded port 8050; use `--host 0.0.0.0` if needed.
 
-The instructor starter repository does not necessarily contain every later-stage student file on day one. Files appear progressively during the lab sequence.
+The default uses the approved historical teaching sample and needs no external
+data service after installation. Versions, including transitive dependencies,
+are constrained by [requirements-lock.txt](requirements-lock.txt).
 
-## Installation
+## Choose the data source
 
-The starter TD01-TD02 path uses only the Python standard library.
+| Mode | Terminal | Dashboard | Meaning |
+|---|---|---|---|
+| Bloomberg stage | `python src/main.py` | `python src/dashboard.py` | Local **APPROVED_SAMPLE**, not live Bloomberg |
+| Yahoo Finance | `python src/main.py --provider yahoo` | `python src/dashboard.py --provider yahoo` | Actual remote historical retrieval |
+| CSV teaching stage | `python src/legacy_td07.py` | — | Original CSV/JSON learning path |
 
-Later labs add direct dependencies as required.
+The dashboard also offers a source selector and **Load comparison** button.
+Selecting a source alone does not fetch it. Loading a new comparison acquires one
+instrument series and one benchmark series. Switching Dark/Light uses the existing
+snapshot and performs no network request.
 
-When `requirements.txt` contains the dependencies for the current stage:
+A provider failure produces an explicit error. The application never labels a
+local sample as a successful Yahoo retrieval or live Bloomberg connection.
+A failed dashboard refresh clears the old comparison so stale figures cannot be
+mistaken for the newly selected source.
+
+Export the same result used by the dashboard:
 
 ```bash
-python -m pip install -r requirements.txt
+python src/main.py --json
+python src/main.py --provider yahoo --json
 ```
 
-Typical later-stage dependencies include:
+## Financial methodology
 
-```text
-yfinance
-dash
-plotly
+Only **common dates**, in chronological order, enter the comparison.
+
+| Indicator | Formula | Unit |
+|---|---|---|
+| Period return | `(last close / first close - 1) × 100` | % |
+| Base 100 | `current close / first common close × 100` | Index |
+| Relative performance | `instrument return - benchmark return` | Percentage points |
+
+The approved sample contains 21 common observations from **2026-09-01 to
+2026-09-30**. Expected results: AAPL **+6.48%**, S&P 500 **+2.15%**, relative
+performance **+4.33 points**. These are illustrative teaching values.
+
+Yahoo uses `period="1mo"`, `interval="1d"`, and `auto_adjust=False` for both
+assets. Results are Close-based price returns, not dividend-reinvested total
+returns. Remote values and observation dates change over time.
+
+Empty series, invalid prices, duplicate dates and inconsistent OHLCV rows are
+rejected. The application requires at least two common observations. No missing
+observation is interpolated. Calculations retain precision; rounding is presentation only.
+
+See [financial methodology](docs/FINANCIAL_METHODOLOGY.md).
+
+## Architecture
+
+| File | Responsibility |
+|---|---|
+| [analytics.py](src/analytics.py) | Alignment and provider-independent financial calculations |
+| [providers](src/providers) | Acquisition, normalization and canonical OHLCV validation |
+| [main.py](src/main.py) | `build_market_snapshot(provider)` and terminal presentation |
+| [dashboard.py](src/dashboard.py) | Dash UI, provider refresh, theme and Plotly chart |
+| [assets](src/assets/marketpulse.css) | Responsive local styling; no external font or CDN dependency |
+
+Canonical rows contain `date, ticker, open, high, low, close, volume`.
+The original shared snapshot keys remain unchanged. The dashboard does not call
+providers directly or duplicate financial calculations.
+
+See [architecture](docs/ARCHITECTURE.md) and
+[Bloomberg mapping](docs/BLOOMBERG_FIELD_MAPPING.md).
+
+## Validation
+
+```bash
+bash scripts/run_tests.sh
+python -m ruff check .
+python -m ruff format --check .
+python -m pip check
 ```
 
-The complete dependency model, including standard-library modules, transitive dependencies, Bloomberg environment rules and explicit CORE exclusions, is documented in:
+The test suite runs offline, including controlled Yahoo failure/normalization
+tests and real HTTP requests to Dash callbacks. Mocked provider tests are not
+evidence of successful remote retrieval.
 
-[MarketPulse libraries and dependencies](docs/13_MARKETPULSE_LIBRARIES_AND_DEPENDENCIES.md)
+To check the real Yahoo service separately:
 
-Do not add packages that are not actually required by the implementation.
-
-## Bloomberg teaching modes
-
-The Bloomberg stage supports two authorized classroom modes:
-
-```text
-LIVE
-or
-APPROVED_SAMPLE
+```bash
+python scripts/check_yahoo.py
 ```
 
-`LIVE` means the instructor-approved Bloomberg environment successfully returned data.
+See [reproducibility](docs/REPRODUCIBILITY.md) and [tests](tests/README.md).
+The existing GitHub Actions workflow runs lint, formatting and validation on PRs.
 
-`APPROVED_SAMPLE` means the instructor fallback assets were used for mapping and normalization work.
+## Team, demonstration and submission
 
-Important:
+- [Team](TEAM.md)
+- [Demonstration guide](docs/DEMO_GUIDE.md)
+- [Release review and outstanding evidence](docs/RELEASE_REVIEW.md)
+- [Official checkpoint requirements](docs/04_CHECKPOINTS_AND_EVIDENCE.md)
+- [Learning notebooks](notebooks/README.md)
 
-```text
-APPROVED_SAMPLE
-!=
-LIVE Bloomberg evidence
+Check evidence files independently of technical tests:
+
+```bash
+python scripts/check_evidence.py
+python scripts/check_evidence.py --student Riyadeloula23 --checkpoint b --checkpoint c
 ```
 
-Instructor reference:
-
-```text
-docs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
-```
-
-## Student Git workflow
-
-The collaboration model is:
-
-```text
-one team
-=
-one shared fork
-```
-
-Team repository naming:
-
-```text
-<owner>/esilv-marketpulse-gXX-tYY
-```
-
-Typical contribution flow:
-
-```text
-feature branch
-      |
-      v
-commit
-      |
-      v
-push
-      |
-      v
-Pull Request
-      |
-      v
-review
-      |
-      v
-merge
-```
-
-Start with:
-
-- [Student onboarding](docs/01_STUDENT_ONBOARDING.md)
-- [Git team workflow](docs/03_GITHUB_TEAM_WORKFLOW.md)
-- [Contributing guide](CONTRIBUTING.md)
-
-Canonical instructor repository:
-
-```text
-tawounfouet/esilv-marketpulse
-```
-
-## 18-hour learning path
-
-The 12 TDs are organized into four pedagogical waves:
-
-```text
-WAVE 1 - Foundations - 3h
-TD01 Bootstrap + Linux
-TD02 Python + CSV / JSON
-
-WAVE 2 - Git and Collaboration - 6h
-TD03 Git Local Workflow
-TD04 Branches + Merge
-TD05 Remote Branch + Pull Request
-TD06 Code Review
-
-WAVE 3 - Comparison + Yahoo Finance - 3h
-TD07 Data Normalization + Comparison
-TD08 Yahoo Finance
-
-WAVE 4 - Professional Integration - 6h
-TD09 Bloomberg Introduction
-TD10 Bloomberg Provider
-TD11 Dash Dashboard
-TD12 Integration + Release
-```
-
-
-## Assessment checkpoints
-
-The checkpoint phases are different from the four pedagogical waves:
-
-```text
-Checkpoint A
-TD01-TD04
-Foundations
-25% of the TD grade
-
-Checkpoint B
-TD05-TD08
-Collaboration and Data
-30% of the TD grade
-
-Checkpoint C
-TD09-TD12
-Integration and Release
-45% of the TD grade
-```
-
-The canonical evidence specification is:
-
-[Checkpoint and evidence contract](docs/04_CHECKPOINTS_AND_EVIDENCE.md)
-
-Screenshots complement Git history, execution and explanation. They do not replace them.
-
-## Starter data
-
-The repository includes illustrative educational sample data for:
-
-```text
-AAPL
-SP500
-```
-
-The values are teaching data.
-
-They are not certified historical market observations.
-
-This keeps the first labs deterministic and inspectable before remote providers are introduced.
-
-## Repository evolution
-
-The repository intentionally does not expose the complete final architecture on day one.
-
-```text
-TD01-TD06
-src/main.py
-
-TD07
-+ src/analytics.py
-
-TD08
-+ src/providers/yahoo_provider.py
-
-TD09
-+ docs/BLOOMBERG_FIELD_MAPPING.md
-
-TD10
-+ src/providers/bloomberg_provider.py
-
-TD11
-+ src/dashboard.py
-
-TD12
-release validation only
-```
-
-Target structure:
-
-[Target repository structure](docs/05_TARGET_REPOSITORY_STRUCTURE.md)
-
-
-
-## Security
-
-Never commit:
-
-```text
-passwords
-API keys
-access tokens
-SSH private keys
-Bloomberg credentials
-cloud credentials
-billing information
-session secrets
-```
-
-Do not copy another student's credentials.
-
-Do not fabricate provider evidence when an external service is unavailable.
-
-
-The common CORE still does not require:
-
-```text
-tests/
-Dockerfile
-GitHub Actions
-Kubernetes
-complex packaging
-advanced CI/CD
-advanced quantitative finance
-```
-
-Current active ADVANCED work is indexed from:
-
-```text
-docs/advanced/README.md
-```
-
-The lab-to-advanced availability map is maintained in:
-
-```text
-docs/labs/README.md
-```
-
-Instructor deep dives are indexed from:
-
-```text
-docs/instructor/deep-dives/README.md
-```
-
-Some advanced supports may exist with status:
-
-```text
-PENDING_EXTERNAL
-```
-
-Such supports are not activated as student exercises until their real delivery gate passes.
-
-This README intentionally does not display CI, security, release or license badges because those contracts are not present in the CORE repository.
-
-
----
-
-**Course:** MESIFI472326 - Python, Git, Linux  
-**School:** ESILV - A4  
-**Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
-
-
-## MarketPulse Final Release
-
-### Team 04
-
-- Riyad
-- Jaafar
-- Armand
-
-### Project objective
-
-Compare Apple (AAPL) with the S&P 500 benchmark.
-
-### Installation
-
-    python -m pip install -r requirements.txt
-
-### Run the application
-
-    python src/main.py
-
-### Launch the dashboard
-
-    python src/dashboard.py
-
-### Financial indicators
-
-- Instrument return
-- Benchmark return
-- Relative performance
-- Base-100 comparison
-
-### Architecture
-
-Provider -> Canonical market data -> Analytics
--> Shared market snapshot -> Terminal and Dashboard
-
-### Validation
-
-    python tests/test_td07.py
-    python -m unittest discover -s tests
-
-### Data transparency
-
-Yahoo Finance provides external market data.
-
-Bloomberg APPROVED_SAMPLE uses approved reference
-data and does not demonstrate live Bloomberg connectivity.
+This checks filenames, non-empty READMEs and PNG signatures. It cannot certify
+screenshot content, authorship, genuine review or understanding. Missing evidence
+is reported as incomplete and is not included in the offline test gate.
+
+**Technical validation and completed assessment evidence are separate.** Some
+required individual captures are still missing; see the release review.

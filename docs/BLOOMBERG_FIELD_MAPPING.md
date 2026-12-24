@@ -5,7 +5,7 @@
 APPROVED_SAMPLE
 
 Source: data/sample/bloomberg_reference_sample.json
-Reference: labs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
+Reference: [approved fallback sample](../data/sample/bloomberg_reference_sample.json)
 Live connectivity: not demonstrated.
 
 ## Market instruments

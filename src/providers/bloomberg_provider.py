@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from providers import normalize_market_rows
+
 ACCESS_MODE = "APPROVED_SAMPLE"
 
 BLOOMBERG_IDENTIFIERS = {
@@ -8,7 +10,9 @@ BLOOMBERG_IDENTIFIERS = {
     "SP500": "SPX Index",
 }
 
-REFERENCE_SAMPLE = Path("data/sample/bloomberg_reference_sample.json")
+REFERENCE_SAMPLE = (
+    Path(__file__).resolve().parents[2] / "data/sample/bloomberg_reference_sample.json"
+)
 
 
 def load_bloomberg_reference_sample(path=REFERENCE_SAMPLE):
@@ -17,39 +21,49 @@ def load_bloomberg_reference_sample(path=REFERENCE_SAMPLE):
 
 
 def find_reference_series(payload, provider_identifier):
-    for series in payload["series"]:
-        if series["provider_identifier"] == provider_identifier:
-            return series
-    raise ValueError("Series not found")
+    matches = [
+        series
+        for series in payload["series"]
+        if series["provider_identifier"] == provider_identifier
+    ]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one Bloomberg series for {provider_identifier}")
+    return matches[0]
 
 
 def normalize_reference_series(series):
-    return [
+    rows = [
         {
             "date": obs["observation_date"],
             "ticker": series["canonical_ticker"],
-            "open": float(obs["open_value"]),
-            "high": float(obs["high_value"]),
-            "low": float(obs["low_value"]),
-            "close": float(obs["close_value"]),
-            "volume": int(obs["volume_value"]),
+            "open": obs["open_value"],
+            "high": obs["high_value"],
+            "low": obs["low_value"],
+            "close": obs["close_value"],
+            "volume": obs["volume_value"],
         }
         for obs in series["observations"]
     ]
+    return normalize_market_rows(rows, series["canonical_ticker"])
 
 
-def fetch_bloomberg_prices(canonical_ticker):
-    if ACCESS_MODE != "APPROVED_SAMPLE":
-        raise NotImplementedError("LIVE access not configured")
+def fetch_bloomberg_prices(canonical_ticker, mode=ACCESS_MODE):
+    if mode != "APPROVED_SAMPLE":
+        raise NotImplementedError("Bloomberg LIVE access is not configured; use APPROVED_SAMPLE")
 
+    if canonical_ticker not in BLOOMBERG_IDENTIFIERS:
+        raise ValueError(f"Unsupported Bloomberg ticker: {canonical_ticker}")
     identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
     payload = load_bloomberg_reference_sample()
-    series = find_reference_series(payload, identifier)
+    try:
+        series = find_reference_series(payload, identifier)
 
-    if series["canonical_ticker"] != canonical_ticker:
-        raise ValueError("Ticker mismatch")
+        if series["canonical_ticker"] != canonical_ticker:
+            raise ValueError("Ticker mismatch")
 
-    return normalize_reference_series(series)
+        return normalize_reference_series(series)
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"Malformed Bloomberg sample for {canonical_ticker}") from exc
 
 
 def provider_label():

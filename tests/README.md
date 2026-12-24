@@ -1,23 +1,27 @@
-# MarketPulse Testing Guide
+# Validation
 
-## Objective
+Install `requirements.txt` inside a Python 3.12 environment, then run:
 
-Validate market data and financial analytics.
+```bash
+bash scripts/run_tests.sh
+python -m ruff check .
+python -m ruff format --check .
+python -m pip check
+```
 
-## Run tests
+The Bash helper compiles `src` and runs `python -m pytest -q`.
+The suite also retains the original TD07 executable assertion checks.
 
-    python -m unittest discover -s tests
+Coverage includes sample/reference equality, financial formulas and precision,
+alignment, non-mutating chronological sorting, duplicate/invalid dates,
+invalid prices/volumes, Yahoo normalization and failure responses, provider
+selection, terminal/snapshot consistency, execution outside the project directory,
+Dash HTTP endpoints and actual refresh/theme callbacks.
 
-## Validation
+The ordinary suite is deterministic and offline. Yahoo tests use controlled
+responses and cannot establish successful external connectivity.
 
-- Check CSV and JSON structure.
-- Verify canonical tickers.
-- Verify chronological observation dates.
-- Validate financial calculations.
-- Compare instrument and benchmark.
-
-## Collaboration
-
-Synchronize branches before modifying files.
-Inspect changes before committing.
-Review code before merging Pull Requests.
+Run `python scripts/check_yahoo.py` or `python src/main.py --provider yahoo`
+separately for a genuine remote test. Check assessment file completeness with
+`python scripts/check_evidence.py`; that command intentionally fails when
+required evidence is missing.

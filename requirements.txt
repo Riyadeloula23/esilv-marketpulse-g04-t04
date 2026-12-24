@@ -1,8 +1,8 @@
-# External dependencies will be added progressively during the labs.
-# TD01/TD02 intentionally use only the Python standard library.
-yfinance
-dash
-plotly
-
-pytest
-ruff
+# Python 3.12. Runtime and validation packages.
+# Constrain transitive dependencies to the validated release environment.
+-c requirements-lock.txt
+dash==4.5.2
+plotly==7.3.0
+yfinance==1.9.0
+pytest==9.2.0
+ruff==0.17.8
