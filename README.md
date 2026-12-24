@@ -118,6 +118,8 @@ The existing GitHub Actions workflow runs lint, formatting and validation on PRs
 
 ## Team, demonstration and submission
 
+- [Repository layout](docs/REPOSITORY_LAYOUT.md)
+- [Evidence status](evidence/STATUS.md)
 - [Team](TEAM.md)
 - [Demonstration guide](docs/DEMO_GUIDE.md)
 - [Release review and outstanding evidence](docs/RELEASE_REVIEW.md)

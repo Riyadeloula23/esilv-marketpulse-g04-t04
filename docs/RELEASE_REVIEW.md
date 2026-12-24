@@ -48,38 +48,24 @@ prices are historical, not a real-time feed.
 An independent virtual environment was installed from the pinned requirements
 and validated separately. See [reproducibility](REPRODUCIBILITY.md) for the commands.
 
-## Required evidence missing from the existing main branch
+## Evidence organization and remaining assessment work
 
-Inventory reference: main commit
-`d4d8fc0396e72066063f07a314138baf9060433e`.
-The table is based on filenames in GitHub, not visual inspection of the images.
-New code/documentation changes do not replace these missing individual captures.
+The initial main-branch inventory lacked 16 required screenshots. The final
+organization recovers five of those from genuine existing application captures
+and live views of historical GitHub contributions, leaving **11 missing files**.
+All nine checkpoint directories now have individual READMEs with real contribution
+links, present filenames and explicit missing items. Earlier personal material is
+archived under GitHub usernames without altering its contents.
 
-| Student | Checkpoint | Missing required screenshots |
-|---|---|---|
-| Riyadeloula23 | A | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
-| ACAPIT04 | A | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
-| Jaafar1234-LM10 | A | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
-| Riyadeloula23 | B | `04_instrument_benchmark.png` |
-| ACAPIT04 | B | `02_code_review.png` |
-| Jaafar1234-LM10 | B | `01_pull_request.png`, `02_code_review.png`, `04_instrument_benchmark.png` |
-| Riyadeloula23 | C | None missing by filename |
-| ACAPIT04 | C | `04_reproducible_run.png` |
-| Jaafar1234-LM10 | C | `03_final_pull_request.png` |
+See [the current evidence status](../evidence/STATUS.md) for the per-student matrix,
+[provenance](../evidence/PROVENANCE.md) for capture sources and moves, and
+[repository layout](REPOSITORY_LAYOUT.md) for the directory map.
 
-There are **16 required screenshots absent from the repository inventory**:
-9 for A, 5 for B, 2 for C. No checkpoint-A directories or individual READMEs
-are present in that inventory.
-
-If the teaching team received checkpoint A elsewhere, confirm that accepted
-submission instead of recreating an artificial Git history. Do not copy personal
-contribution evidence between students.
-
-Every individual checkpoint README should also identify the student, actual
-branch/commits/PR, work completed, difficulty and exact screenshot filenames.
-Existing READMEs should be reviewed against the
-[official evidence contract](04_CHECKPOINTS_AND_EVIDENCE.md).
-A screenshot being present does not establish that its contents satisfy the contract.
+Filename completeness is not content completeness: Jaafar’s C/04 image needs to
+be recaptured with actual clean-run commands; final runtime images predate the
+quality update. Armand’s real approval of PR #9 has no explanatory body, and his
+own PR #5 has no submitted peer review in GitHub’s records. Each student must
+explain their actual work and review steps.
 
 ## Team actions before assessment
 

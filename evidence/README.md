@@ -67,3 +67,7 @@ For exact filenames and validation criteria, always return to:
 ```text
 docs/04_CHECKPOINTS_AND_EVIDENCE.md
 ```
+
+## Current repository inventory
+
+Start with [STATUS.md](STATUS.md) for per-student missing files and content issues. [PROVENANCE.md](PROVENANCE.md) records the source of captures and every move. Historical lab material uses `supplementary/<GitHub username>/labs/`; it does not replace required checkpoint captures.
