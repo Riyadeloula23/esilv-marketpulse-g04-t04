@@ -30,8 +30,10 @@ This description is grounded in the linked contribution. Be ready to explain you
 
 ## Missing required files
 
-None missing by filename. This does not certify screenshot content or final-version freshness.
+All four required files are present.
 
 ## Source and capture notes
+
+The refreshed 04 capture records a real Yahoo retrieval from the one-month CORE CLI at `2d9b1c8` on 27 December 2026. This AI-assisted recheck uses the same dates for both assets. The earlier capture is archived under `supplementary`. 03 remains the original Yahoo evidence.
 
 See [the evidence status](../../STATUS.md), [provenance](../../PROVENANCE.md) and [the official contract](../../../docs/04_CHECKPOINTS_AND_EVIDENCE.md). PR captures taken on 24 December show existing historical GitHub records; no PR, review or contribution was created for these screenshots.

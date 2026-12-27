@@ -4,6 +4,8 @@
 
 Python 3.12 and Git. The default application path requires no market-data service
 after package installation. Always use an isolated virtual environment.
+To test PR #11 before integration, run `git switch codex/marketpulse-quality-20261224`
+after the `cd` step.
 
 ```bash
 git clone https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04.git
@@ -43,6 +45,8 @@ APPROVED_SAMPLE.
 | `python src/main.py --provider yahoo` | Remote AAPL/SP500 comparison, or an explicit error |
 | `python src/dashboard.py` | Sample dashboard at port 8050 |
 | `python src/dashboard.py --provider yahoo` | Yahoo dashboard, or a recoverable error panel |
+| `python src/dashboard.py --provider yahoo --view growth-value --period 1y` | Tesla, Berkshire Hathaway and the S&P 500 for one year |
+| `python src/main.py --provider yahoo --view growth-value --period 1y --json` | Three-series snapshot with risk paths |
 | `python src/legacy_td07.py` | Earlier CSV/JSON comparison |
 
 Data and asset paths resolve relative to the source files, so absolute entry-point

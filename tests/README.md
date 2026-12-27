@@ -17,6 +17,9 @@ alignment, non-mutating chronological sorting, duplicate/invalid dates,
 invalid prices/volumes, Yahoo normalization and failure responses, provider
 selection, terminal/snapshot consistency, execution outside the project directory,
 Dash HTTP endpoints and actual refresh/theme callbacks.
+[Growth vs Value](test_growth_value.py) also checks three-way calendar alignment,
+all five periods, Yahoo symbols, sample volatility, recovery from drawdowns,
+CLI/chart consistency and a partial download failure.
 
 The ordinary suite is deterministic and offline. Yahoo tests use controlled
 responses and cannot establish successful external connectivity.

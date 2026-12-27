@@ -23,9 +23,19 @@ This description is grounded in the linked contribution. Be ready to explain you
 
 ## Application evidence
 
-The existing runtime captures show Bloomberg stage — APPROVED_SAMPLE, AAPL versus S&P 500, one month and daily frequency. They document the previous application version. Refresh the final application captures after updating to the delivered version.
+[PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11)
+adds the [Growth vs Value comparison](../../../docs/validation/growth-value.png)
+and the automated checks. The default retains AAPL and SP500 with one month of
+daily prices. The optional view compares TSLA and BRK-B against SP500 on
+the intersection of all three calendars.
 
-The existing [clean-run log](reproducible_run.txt) records clone, package installation and terminal output. The accompanying capture should also establish dashboard execution in that same fresh environment.
+An AI-assisted clean run on 27 December 2026 used a fresh Git clone of the
+verified local mirror, Python 3.12.16 and an empty virtual environment.
+The application and workflow revision was `2d9b1c8`. Installing from the pinned
+requirements, `python -m pip check`, `python src/main.py` and
+`python src/dashboard.py` succeeded. The two applications displayed the
+same sample results. Chromium opened the running Dash app on port 8050.
+The [older clean-run log](reproducible_run.txt) predates this validation.
 
 ## Files present
 
@@ -36,7 +46,7 @@ The existing [clean-run log](reproducible_run.txt) records clone, package instal
 
 ## Missing required files
 
-None missing by filename. This does not certify screenshot content or final-version freshness.
+All four files are present. The original merged PR #9 remains the collaborative evidence. The new PR #11 requires a teammate’s review.
 
 ## Source and capture notes
 

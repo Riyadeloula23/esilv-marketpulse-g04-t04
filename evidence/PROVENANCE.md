@@ -42,3 +42,32 @@ GitHub PR JPEG originals were captured from the public live pages on that date. 
 The same PR #6 records Jaafar’s data-validation and final integration work; it is referenced in both his B and C directories. It is not a duplicate artificial contribution. The instructor retains authority over checkpoint/stage acceptance.
 
 The original empty unassigned documentation challenge and Riyad’s empty TD04 text are archived as-is and are not treated as completed work.
+
+## 27 December 2026 · Riyadeloula23
+
+Direct HTTPS Git cloning failed certificate verification in the runner. The
+GitHub connector supplied the project tree and reachable Git history. Commit,
+tree and blob IDs were checked against GitHub and `git fsck` succeeded. The
+local bare mirror in the release capture is a copy of that repository.
+Two fresh clones used that mirror. The local origin shown in the captures
+therefore refers to the mirror. No training branch, merge or review was
+manufactured to produce evidence.
+
+These are AI-assisted checks performed in the project workspace on 27 December.
+The terminal captures use xterm.js connected to a live Bash PTY. The Dash images
+show the actual server in Chromium. They have not been retouched. They are
+subsequent technical verification, not a recording of the student's original
+lab session or a certification of personal execution.
+
+| Capture | Origin |
+|---|---|
+| A/01, A/02 | Clean clone of `main` at `d4d8fc0`. Python sample, project files and Git status/history. |
+| A/03 | Local tracking branch of the existing `riyad_belaghlideloula` branch, `git branch --merged main` and the graph at the actual PR #1 merge `8da91f7`. |
+| B/04 | Successful remote Yahoo execution for AAPL and SP500 on the PR branch at `2d9b1c8`. |
+| C/01, C/02 | Approved sample shown by the terminal and browser on the same revision. |
+| C/04 | Fresh clone of the PR branch, new Python 3.12 environment, dependency check, terminal and Dash startup. |
+| [Growth vs Value](../docs/validation/growth-value.png) | One-year remote Yahoo comparison in the running dashboard, outside required CORE captures. |
+
+The old B/04 and C/01, C/02, C/04 files were copied byte-for-byte to
+[previous captures](supplementary/Riyadeloula23/previous_captures) with their
+checkpoint prefix. The original Yahoo, PR and peer review records remain intact.

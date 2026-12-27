@@ -1,77 +1,39 @@
-# Release review — 24 December 2026
+# MarketPulse release review · 27 December 2026
 
-## Scope and status
+[PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11)
+preserves Apple versus the S&P 500 for the required one-month course case.
+The additional Growth vs Value view compares Tesla and Berkshire Hathaway
+against the S&P 500 over five selectable daily windows. Comparisons use
+one intersection of all dates. A failed refresh removes stale results.
+The default sample can be used without a network connection after installation.
 
-This review covers application correctness, offline reproducibility, documentation
-and submission-file completeness. It does **not** certify individual screenshot
-content, genuine peer review or oral understanding.
-
-The original 35 tests passed before the changes. The expanded suite contains
-60 tests, plus parametrized subtests and the original TD07 assertion checks.
-Validation results are recorded below rather than treating assessment evidence
-as complete.
-
-## Changes
-
-- Expose the Yahoo provider through the shared snapshot, CLI and dashboard.
-- Preserve the original snapshot keys and authorized Bloomberg APPROVED_SAMPLE default.
-- Resolve provider paths relative to source files, including execution from another directory.
-- Reject invalid/non-finite prices, bad OHLCV rows, duplicate dates and absent common periods.
-- Prevent silent data-source substitution and clear stale dashboard results on failed refresh.
-- Add an explicit refresh, Dark/Light themes, source labels, actual common dates and responsive styling.
-- Pin direct and transitive dependencies to the validated Python 3.12 environment.
-- Replace stale project README links with current runtime and documentation paths.
-- Add a demonstration guide and an evidence filename checker.
-
-## Technical checks
+## Validation
 
 | Check | Result |
 |---|---|
-| Original offline suite | 35 tests passed before changes |
-| Expanded offline suite | 60 tests and 31 subtests passed |
-| Python compilation | Passed |
-| Ruff lint | Passed |
-| Ruff formatting | Passed |
-| Package consistency | `pip check` passed |
-| Default terminal | APPROVED_SAMPLE, expected +6.48%, +2.15%, +4.33 pts |
-| Yahoo terminal | Successful real remote retrieval on 24 December 2026 |
-| CLI outside project directory | Passed, including JSON snapshot equality |
-| Dash endpoints and refresh/theme callbacks | Passed via HTTP |
-| Browser visual inspection | Unavailable: local browser binary absent and remote browser cannot reach local server |
-| Fresh Git clone in this runner | Blocked by runner TLS certificate chain; source read through GitHub connector instead |
+| Offline tests | 71 tests and 31 subtests passed |
+| Python 3.12 | Compilation and `pip check` passed |
+| Ruff | Lint and formatting passed |
+| [GitHub Actions](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/actions/runs/52178152042) | Both PR jobs passed for application and workflow revision `2d9b1c8` |
+| Clean run | Verified local Git mirror, fresh clone, empty venv, terminal and Dash on port 8050 |
+| Default teaching data | 21 observations, AAPL +6.48%, S&P 500 +2.15%, difference +4.33 points |
+| Remote Yahoo | One-month AAPL/SP500 and [one-year TSLA/BRK-B/SP500](validation/growth-value.png) succeeded |
+| Chromium | Verified light and dark themes, responsive chart after refresh, all four plots and recovery from a simulated provider failure |
+| Personal file check | All 11 required PNG files are present for Riyadeloula23 |
 
-The [Yahoo output](validation/yahoo-remote.txt) was captured by running
-`python src/main.py --provider yahoo`. This is a genuine remote validation log,
-not a checkpoint screenshot or evidence of live Bloomberg access. Daily Yahoo
-prices are historical, not a real-time feed.
+The one-year retrieval contained 251 common closes between 26 December 2025
+and 24 December 2026. Other windows are covered by deterministic tests.
+Remote results vary by retrieval date. The [earlier Yahoo log](validation/yahoo-remote.txt)
+was recorded on 24 December.
 
-An independent virtual environment was installed from the pinned requirements
-and validated separately. See [reproducibility](REPRODUCIBILITY.md) for the commands.
+## Remaining team work
 
-## Evidence organization and remaining assessment work
+A teammate should review PR #11 before integration. No duplicate PR is required.
+The team is missing eight required files for Armand and Jaafar. Existing
+screenshots also require individual content review. See the [status matrix](../evidence/STATUS.md),
+[capture provenance](../evidence/PROVENANCE.md) and [demonstration guide](DEMO_GUIDE.md).
 
-The initial main-branch inventory lacked 16 required screenshots. The final
-organization recovers five of those from genuine existing application captures
-and live views of historical GitHub contributions, leaving **11 missing files**.
-All nine checkpoint directories now have individual READMEs with real contribution
-links, present filenames and explicit missing items. Earlier personal material is
-archived under GitHub usernames without altering its contents.
-
-See [the current evidence status](../evidence/STATUS.md) for the per-student matrix,
-[provenance](../evidence/PROVENANCE.md) for capture sources and moves, and
-[repository layout](REPOSITORY_LAYOUT.md) for the directory map.
-
-Filename completeness is not content completeness: Jaafar’s C/04 image needs to
-be recaptured with actual clean-run commands; final runtime images predate the
-quality update. Armand’s real approval of PR #9 has no explanatory body, and his
-own PR #5 has no submitted peer review in GitHub’s records. Each student must
-explain their actual work and review steps.
-
-## Team actions before assessment
-
-1. Review this change as a team; each member must understand their submitted work.
-2. Capture missing evidence from actual work and running applications.
-3. Verify genuine individual PR and peer-review attribution.
-4. Update checkpoint READMEs and run `python scripts/check_evidence.py`.
-5. Rehearse the [demonstration](DEMO_GUIDE.md).
-
+The new captures for Riyadeloula23 are AI-assisted recovery and validation
+runs. They do not establish that the student ran the commands without help.
+The instructor assesses individual understanding and acceptance of recovery
+evidence. The [official requirements](04_CHECKPOINTS_AND_EVIDENCE.md) govern.

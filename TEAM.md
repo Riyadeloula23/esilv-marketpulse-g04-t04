@@ -24,6 +24,12 @@ Member names confirmed by the team on 24 December 2026.
 One-month lookback, daily observations, common dates. The default source is
 Bloomberg-stage APPROVED_SAMPLE; Yahoo is explicitly selectable.
 
+## Growth vs Value extension
+
+The additional study compares TSLA and BRK-B with SP500 on shared daily
+dates through Yahoo. It leaves the one-month CORE view available. See the
+[project brief and proposed responsibilities](docs/PROJECT_BRIEF.md).
+
 ## Collaboration
 
 Each member uses their own account and creates identifiable contributions.

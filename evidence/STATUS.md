@@ -1,10 +1,10 @@
-# Evidence status — 24 December 2026
+# Evidence status — 27 December 2026
 
 File placement follows [the official contract](../docs/04_CHECKPOINTS_AND_EVIDENCE.md). The repository now has the nine individual checkpoint directories and READMEs.
 
 | Student | Checkpoint | PNG files present | Required files still missing |
 |---|---|---|---|
-| Riyadeloula23 | [A](checkpoint-a/Riyadeloula23/README.md) | 0/3 | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
+| Riyadeloula23 | [A](checkpoint-a/Riyadeloula23/README.md) | 3/3 | None by filename, see recovery notes |
 | Riyadeloula23 | [B](checkpoint-b/Riyadeloula23/README.md) | 4/4 | None by filename |
 | Riyadeloula23 | [C](checkpoint-c/Riyadeloula23/README.md) | 4/4 | None by filename |
 | ACAPIT04 | [A](checkpoint-a/ACAPIT04/README.md) | 0/3 | `01_terminal_python.png`, `02_git_status_log.png`, `03_branch_merge.png` |
@@ -14,12 +14,13 @@ File placement follows [the official contract](../docs/04_CHECKPOINTS_AND_EVIDEN
 | Jaafar1234-LM10 | [B](checkpoint-b/Jaafar1234-LM10/README.md) | 3/4 | `02_code_review.png` |
 | Jaafar1234-LM10 | [C](checkpoint-c/Jaafar1234-LM10/README.md) | 4/4 | None by filename |
 
-**11 required screenshots remain absent:** nine foundation captures (three per student), Jaafar’s performed code-review capture, and Armand’s clean reproducible-run capture.
+**Eight required screenshots remain absent.** Armand and Jaafar each need three foundation captures. Jaafar also needs evidence of a review he performed. Armand needs his clean-run capture.
 
 ## Content checks beyond filenames
 
 - Jaafar’s existing `checkpoint-c/Jaafar1234-LM10/04_reproducible_run.png` only contains success messages and must be redone with actual commands and runtime evidence.
-- The historical dashboard/terminal captures predate the quality changes. Refresh final application captures for the version being submitted.
+- Riyad’s recovered A images and refreshed B/04 and C/01, C/02, C/04 are AI-assisted runtime checks from 27 December. They document actual runs and Git history. Individual understanding and checkpoint acceptance remain subject to instructor verification.
+- Armand and Jaafar should refresh their own historical application captures for the version being submitted.
 - Armand’s PR #9 approval is real but has no explanatory review body. His own late-stage PR #5 has no submitted peer review in the recorded history.
 - The READMEs describe technical difficulties grounded in the linked contributions. Each student must be able to explain their implementation and execution steps.
 
