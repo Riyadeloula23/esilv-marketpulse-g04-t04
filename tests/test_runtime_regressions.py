@@ -224,7 +224,7 @@ class TestSnapshotRuntime(unittest.TestCase):
 
 class TestDashInteractions(unittest.TestCase):
     def setUp(self):
-        self.snapshot = build_market_snapshot()
+        self.snapshot = build_market_snapshot(include_risk=True)
         self.app = create_app(snapshot=self.snapshot)
         self.client = self.app.server.test_client()
 
@@ -250,15 +250,15 @@ class TestDashInteractions(unittest.TestCase):
     @patch("dashboard.build_market_snapshot")
     def test_theme_change_does_not_fetch_data(self, fetch):
         response = self.post_callback(
-            "comparison.children",
+            "comparison-chart.figure",
             [
                 {"id": "market-snapshot", "property": "data", "value": self.snapshot},
-                {"id": "market-error", "property": "data", "value": None},
                 {"id": "theme-select", "property": "value", "value": "light"},
+                {"id": "chart-select", "property": "value", "value": "base_100"},
             ],
         )
         self.assertEqual(response["app-shell"]["data-theme"], "light")
-        self.assertIn("AAPL", json.dumps(response["comparison"]))
+        self.assertEqual(response["comparison-chart"]["figure"]["data"][0]["name"], "AAPL")
         fetch.assert_not_called()
 
     @patch("dashboard.build_market_snapshot")
@@ -269,11 +269,16 @@ class TestDashInteractions(unittest.TestCase):
             [
                 {"id": "refresh-data", "property": "n_clicks", "value": 1},
             ],
-            [{"id": "provider-select", "property": "value", "value": "yahoo"}],
+            [
+                {"id": "provider-select", "property": "value", "value": "yahoo"},
+                {"id": "period-select", "property": "value", "value": "1mo"},
+            ],
         )
         self.assertIsNone(response["market-snapshot"]["data"])
         self.assertIn("unavailable", response["market-error"]["data"])
-        fetch.assert_called_once_with(provider="yahoo")
+        fetch.assert_called_once_with(
+            provider="yahoo", view="core", period="1mo", include_risk=True
+        )
 
     @patch("dashboard.build_market_snapshot")
     def test_explicit_refresh_fetches_once(self, fetch):
@@ -283,11 +288,16 @@ class TestDashInteractions(unittest.TestCase):
             [
                 {"id": "refresh-data", "property": "n_clicks", "value": 1},
             ],
-            [{"id": "provider-select", "property": "value", "value": "bloomberg"}],
+            [
+                {"id": "provider-select", "property": "value", "value": "bloomberg"},
+                {"id": "period-select", "property": "value", "value": "1mo"},
+            ],
         )
         self.assertIsNone(response["market-error"]["data"])
         self.assertEqual(response["market-snapshot"]["data"], self.snapshot)
-        fetch.assert_called_once_with(provider="bloomberg")
+        fetch.assert_called_once_with(
+            provider="bloomberg", view="core", period="1mo", include_risk=True
+        )
 
     @patch("dashboard.build_market_snapshot", side_effect=ValueError("Invalid observations"))
     def test_initial_data_failure_shows_recoverable_error(self, _fetch):

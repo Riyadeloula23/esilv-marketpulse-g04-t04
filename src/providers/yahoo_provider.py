@@ -1,9 +1,11 @@
 import yfinance as yf
 
-from providers import normalize_market_rows
+from providers import LOOKBACKS, normalize_market_rows
 
 YAHOO_SYMBOLS = {
     "AAPL": "AAPL",
+    "TSLA": "TSLA",
+    "BRK-B": "BRK-B",
     "SP500": "^GSPC",
 }
 
@@ -17,8 +19,8 @@ def fetch_yahoo_prices(
     """Retrieve daily raw closes. Never silently substitute a local fixture."""
     if YAHOO_SYMBOLS.get(canonical_ticker) != symbol:
         raise ValueError(f"Unsupported Yahoo symbol/ticker pair: {symbol}/{canonical_ticker}")
-    if period != "1mo" or interval != "1d":
-        raise ValueError("The CORE comparison requires period='1mo' and interval='1d'")
+    if period not in LOOKBACKS or interval != "1d":
+        raise ValueError("Expected a supported lookback and daily interval")
     try:
         history = yf.Ticker(symbol).history(
             period=period,

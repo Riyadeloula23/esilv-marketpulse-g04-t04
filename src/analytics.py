@@ -3,6 +3,7 @@
 import math
 from datetime import date
 from numbers import Real
+from statistics import stdev
 
 
 def _validate_close(row):
@@ -48,13 +49,15 @@ def _ordered_prices(prices):
     return prices
 
 
+def align_market_series(*series):
+    """Use one calendar for every line, even with gaps in a third series."""
+    indexes = [index_by_date(rows) for rows in series]
+    common = sorted(set.intersection(*(set(index) for index in indexes)))
+    return tuple([index[day] for day in common] for index in indexes)
+
+
 def align_series(instrument_prices, benchmark_prices):
-    instrument = index_by_date(instrument_prices)
-    benchmark = index_by_date(benchmark_prices)
-
-    common_dates = sorted(set(instrument) & set(benchmark))
-
-    return ([instrument[date] for date in common_dates], [benchmark[date] for date in common_dates])
+    return align_market_series(instrument_prices, benchmark_prices)
 
 
 def calculate_period_return(prices):
@@ -131,3 +134,25 @@ def build_base_100_comparison(instrument_prices, benchmark_prices):
         {"date": i["date"], "instrument": i["value"], "benchmark": b["value"]}
         for i, b in zip(instrument_base, benchmark_base, strict=False)
     ]
+
+
+def calculate_risk_and_paths(prices):
+    """Aligned daily close returns, risk and chart paths in percentage units."""
+    prices = _ordered_prices(prices)
+    returns = [row["return"] for row in calculate_daily_returns(prices)]
+    volatility = _finite_result(stdev(returns) * math.sqrt(252)) if len(returns) >= 2 else None
+    peak = prices[0]["close"]
+    drawdown = []
+    for row in prices:
+        peak = max(peak, row["close"])
+        drawdown.append((row["close"] / peak - 1) * 100)
+
+    return {
+        "annualized_volatility": volatility,
+        "max_drawdown": min(drawdown),
+        "daily_return": [None, *returns],
+        "cumulative": [
+            _finite_result((row["close"] / prices[0]["close"] - 1) * 100) for row in prices
+        ],
+        "drawdown": drawdown,
+    }

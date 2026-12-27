@@ -3,6 +3,14 @@
 import math
 from datetime import date
 
+LOOKBACKS = {
+    "1mo": "1 month",
+    "3mo": "3 months",
+    "6mo": "6 months",
+    "1y": "1 year",
+    "5y": "5 years",
+}
+
 
 def normalize_market_rows(rows, expected_ticker):
     """Validate complete OHLCV rows, sort dates and reject ambiguous/missing data."""
