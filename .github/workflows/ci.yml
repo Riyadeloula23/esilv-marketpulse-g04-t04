@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches-ignore: [main]
+    branches: ["**"]
   pull_request:
   workflow_call:
   workflow_dispatch:
@@ -18,9 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruff
-      - run: ruff check .
-      - run: ruff format --check .
+      - run: python -m pip install -c requirements-lock.txt ruff
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .
 
   validation:
     needs: lint
@@ -30,6 +30,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python -m compileall -q src
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
       - run: bash scripts/run_tests.sh
