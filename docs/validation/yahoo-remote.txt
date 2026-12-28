@@ -1,0 +1,10 @@
+===== MARKETPULSE =====
+Provider: Yahoo Finance via yfinance
+Instrument: AAPL - Apple Inc.
+Benchmark: SP500 - S&P 500
+Lookback: 1 month
+Interval: Daily
+Common dates: 2026-11-24 to 2026-12-23 (21 observations)
+Instrument return: -3.29%
+Benchmark return: +2.46%
+Relative performance: -5.75 pts

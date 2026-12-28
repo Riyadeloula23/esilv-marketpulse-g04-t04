@@ -1,22 +1,17 @@
-# MarketPulse CORE configuration contract.
-# This file is intentionally human-readable.
-# Parsing YAML is not required by the 18-hour CORE.
-
+# Human-readable CORE reference; the application does not parse YAML.
+# Choose the source with --provider or the dashboard's Load comparison button.
 app:
   name: MarketPulse
-
 market:
-  provider: csv
+  provider: bloomberg
+  access_mode: APPROVED_SAMPLE
   lookback: 1mo
   interval: 1d
-
   instrument:
     ticker: AAPL
     name: Apple Inc.
-
   benchmark:
     ticker: SP500
     name: S&P 500
-
 data:
-  file: data/sample/prices.csv
+  file: data/sample/bloomberg_reference_sample.json
