@@ -1,166 +1,89 @@
-# MarketPulse — G04 / T04
+# MarketPulse
 
-Compare **Tesla (TSLA)** and **Berkshire Hathaway (BRK-B)** with the **S&P 500**
-on a single trading calendar. The default course view keeps the required
-Apple/S&P 500 comparison available offline. The terminal and Dash share the
-same prices and formulas.
+ESILV · Python, Git and Linux · G04 / T04
 
-ESILV A4 · MESIFI472326 · Python, Git, Linux
+We wanted to see how Tesla and Berkshire Hathaway performed against the
+S&P 500. We also looked at what happened between the first and last day.
+Two stocks can finish the year with similar returns even if one of them
+dropped much further along the way.
 
-![Growth vs Value, one year of daily Yahoo closes](docs/validation/growth-value.png)
+![Tesla, Berkshire Hathaway and the S&P 500 over one year](docs/validation/growth-value.png)
 
-## Quick start
+## Run it
 
-Use **Python 3.12**. To test the work before PR #11 is merged, add
-`-b codex/marketpulse-quality-20261224` immediately after `git clone`.
-
-```bash
-git clone https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04.git
-cd esilv-marketpulse-g04-t04
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python src/main.py
-python src/dashboard.py
-```
-
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
-Open [http://127.0.0.1:8050](http://127.0.0.1:8050).
-In Codespaces, open the forwarded port 8050; use `--host 0.0.0.0` if needed.
-
-The default uses the approved historical teaching sample and needs no external
-data service after installation. Versions, including transitive dependencies,
-are constrained by [requirements-lock.txt](requirements-lock.txt).
-
-## Growth vs Value
-
-In Dash choose **Growth vs Value · Yahoo**, set **1M**, **3M**, **6M**, **1Y**
-or **5Y**, then press **Load comparison**. To start directly in the one-year view,
-use either entry point below.
+On Linux or in Codespaces, open a terminal in the project folder. You'll
+need Python 3.12 and an internet connection to install the packages.
 
 ```bash
-python src/main.py --provider yahoo --view growth-value --period 1y
-python src/dashboard.py --provider yahoo --view growth-value --period 1y
+bash scripts/run.sh setup
+bash scripts/run.sh check
+bash scripts/run.sh dashboard
 ```
 
-The two stock cards show price returns and performance against the same index
-in percentage points. All cards include annualized volatility and maximum
-drawdown. Choose **Base 100**, **Cumulative return**, **Daily return** or
-**Drawdown** to explore the paths. Toggle a series using its legend entry.
+Open [localhost:8050](http://127.0.0.1:8050) or use the **Ports** tab in
+Codespaces. Press **Ctrl+C** in the terminal to stop the server.
+The [setup guide](docs/REPRODUCIBILITY.md) also covers Windows.
 
-## Choose the data source
+The first screen shows **Apple vs S&P 500**. That's the example we used in
+class. The 21 daily prices for each series come from the course sample,
+so we can check the numbers offline. Apple gained 6.48% and the index gained
+2.15%. The difference is **4.33 percentage points**.
 
-| Mode | Terminal | Dashboard | Meaning |
-|---|---|---|---|
-| Bloomberg stage | `python src/main.py` | `python src/dashboard.py` | Local **APPROVED_SAMPLE**, not live Bloomberg |
-| Yahoo Finance | `python src/main.py --provider yahoo` | `python src/dashboard.py --provider yahoo` | Actual remote historical retrieval |
-| CSV teaching stage | `python src/legacy_td07.py` | — | Original CSV/JSON learning path |
+## Compare Tesla and Berkshire
 
-**Apple · Sample** is fixed at one month. **Apple · Yahoo** and **Growth vs
-Value · Yahoo** support all five periods. The title, dates and provider identify
-the loaded comparison until you press **Load comparison**. A refresh requests
-each series once. Changing chart or theme reuses the loaded snapshot.
+Select **Growth vs Value · Yahoo**, pick a period and click **Load comparison**.
+Try **1Y** first. Switch from **Base 100** to **Drawdown** to see how far
+each stock fell from its previous high. Changing the chart uses the prices
+already in memory.
 
-A provider failure produces an explicit error. The application never labels a
-local sample as a successful Yahoo retrieval or live Bloomberg connection.
-A failed dashboard refresh clears the old comparison so stale figures cannot be
-mistaken for the newly selected source.
-
-Use JSON for the original CORE contract or for the extended three-series result.
+You can also run the comparison in the terminal.
 
 ```bash
-python src/main.py --json
-python src/main.py --provider yahoo --json
-python src/main.py --provider yahoo --view growth-value --period 1y --json
+bash scripts/run.sh cli --provider yahoo --view growth-value --period 1y
 ```
 
-## Financial methodology
+Use `1mo`, `3mo`, `6mo`, `1y` or `5y` for the period. Add `--json` to
+get the numbers behind the chart. For Apple and the index, run
+`bash scripts/run.sh cli --provider yahoo`.
 
-Only **common dates**, in chronological order, enter the comparison.
+## How we compare the prices
 
-| Indicator | Formula | Unit |
-|---|---|---|
-| Period return | `(last close / first close - 1) × 100` | % |
-| Base 100 | `current close / first common close × 100` | Index |
-| Relative performance | `instrument return - benchmark return` | Percentage points |
-| Annualized volatility | Sample standard deviation of daily percentage returns × √252 | % |
-| Maximum drawdown | Minimum of 100 × (close / running peak − 1) | % |
+We keep the dates that all selected series have in common. If Berkshire
+is missing a session, we drop that date for Tesla and the index too.
+All three lines start at 100 on the first shared date.
 
-The approved sample contains 21 common observations from **2026-09-01 to
-2026-09-30**. Expected results: AAPL **+6.48%**, S&P 500 **+2.15%**, relative
-performance **+4.33 points**. These are illustrative teaching values.
-
-Yahoo requests the same period for each asset with daily frequency and
-`auto_adjust=False`. Results are Close-based price returns, not dividend-reinvested total
-returns. Remote values and observation dates change over time.
-
-Empty series, invalid prices, duplicate dates and inconsistent OHLCV rows are
-rejected. The application requires at least two common observations. No missing
-observation is interpolated. Calculations retain precision; rounding is presentation only.
-
-See [financial methodology](docs/FINANCIAL_METHODOLOGY.md).
-
-## Architecture
-
-| File | Responsibility |
+| Measure | Calculation |
 |---|---|
-| [analytics.py](src/analytics.py) | Alignment and provider-independent financial calculations |
-| [providers](src/providers) | Acquisition, normalization and canonical OHLCV validation |
-| [main.py](src/main.py) | Shared snapshot, view and period selection, terminal output |
-| [dashboard.py](src/dashboard.py) | Dash controls, asset cards, themes and Plotly charts |
-| [assets](src/assets/marketpulse.css) | Responsive local styling; no external font or CDN dependency |
+| Period return | `(last close / first close - 1) × 100` |
+| Base 100 | `100 × close / first close` |
+| Relative performance | Stock return minus index return, in percentage points |
+| Annualized volatility | Sample standard deviation of daily returns × √252 |
+| Maximum drawdown | Lowest value of `(close / highest close so far - 1) × 100` |
 
-Canonical rows contain `date, ticker, open, high, low, close, volume`.
-The original shared snapshot keys remain unchanged. The dashboard does not call
-providers directly or duplicate financial calculations.
+We use daily closing prices without reinvesting dividends. The Yahoo results
+change over time. The offline option, `APPROVED_SAMPLE`, uses illustrative
+prices from the course CSV. It doesn't connect to a Bloomberg terminal.
 
-See [architecture](docs/ARCHITECTURE.md) and
-[Bloomberg mapping](docs/BLOOMBERG_FIELD_MAPPING.md).
+[Data sources and missing dates](data/README.md) · [Financial calculations](docs/FINANCIAL_METHODOLOGY.md) · [Bloomberg fields](docs/BLOOMBERG_FIELD_MAPPING.md)
 
-## Validation
+## Code and tests
 
-```bash
-bash scripts/run_tests.sh
-python -m ruff check .
-python -m ruff format --check .
-python -m pip check
-```
+[main.py](src/main.py) loads the prices from the [providers](src/providers)
+and calls [analytics.py](src/analytics.py). The terminal and
+[dashboard.py](src/dashboard.py) use the same result.
 
-The test suite runs offline, including controlled Yahoo failure/normalization
-tests and real HTTP requests to Dash callbacks. Mocked provider tests are not
-evidence of successful remote retrieval.
+`bash scripts/run.sh check` runs the dependency checks, Ruff, the offline tests
+and the Apple example. GitHub Actions also checks the code on pushes and
+pull requests. To check a real Yahoo download separately, run
+`.venv/bin/python scripts/check_yahoo.py`.
 
-To check the real Yahoo service separately:
+[Tests](tests/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Repository layout](docs/REPOSITORY_LAYOUT.md) · [Notebooks](notebooks/README.md)
 
-```bash
-python scripts/check_yahoo.py
-```
+## Team
 
-See [reproducibility](docs/REPRODUCIBILITY.md) and [tests](tests/README.md).
-GitHub Actions runs the pinned Ruff version, package consistency checks and
-the offline suite on pull requests and pushes, including `main`.
+Riyad Belaghlid, Armand Capitini and Jaafar Chagaf.
+See the [team page](TEAM.md), [project brief](docs/PROJECT_BRIEF.md)
+and [demo notes](docs/DEMO_GUIDE.md).
 
-## Team, demonstration and submission
-
-- [Cahier des charges et critères de recette](docs/PROJECT_BRIEF.md)
-- [Repository layout](docs/REPOSITORY_LAYOUT.md)
-- [Evidence status](evidence/STATUS.md)
-- [Team](TEAM.md)
-- [Demonstration guide](docs/DEMO_GUIDE.md)
-- [Release review and outstanding evidence](docs/RELEASE_REVIEW.md)
-- [Official checkpoint requirements](docs/04_CHECKPOINTS_AND_EVIDENCE.md)
-- [Learning notebooks](notebooks/README.md)
-
-Check evidence files independently of technical tests:
-
-```bash
-python scripts/check_evidence.py
-python scripts/check_evidence.py --student Riyadeloula23
-```
-
-This checks filenames, non-empty READMEs and PNG signatures. It cannot certify
-screenshot content, authorship, genuine review or understanding. Missing evidence
-is reported as incomplete and is not included in the offline test gate.
-
-**Technical validation and completed assessment evidence are separate.** Some
-required individual captures are still missing; see the release review.
+For the course submission, see the [checkpoint instructions](docs/04_CHECKPOINTS_AND_EVIDENCE.md),
+[files still needed](evidence/STATUS.md) and [test results](docs/RELEASE_REVIEW.md).

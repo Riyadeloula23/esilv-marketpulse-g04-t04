@@ -1,87 +1,74 @@
-# Soutenance de MarketPulse · G04 / T04
+# MarketPulse demo notes
 
-## Lancement
+## Before the demo
 
-Depuis la racine du dépôt avec l'environnement Python activé, lancer le dashboard
-puis ouvrir le port 8050. Pour l'installation, voir le [guide](REPRODUCIBILITY.md).
-
-```bash
-python src/dashboard.py
-```
-
-Pour démarrer directement sur Tesla et Berkshire avec un an d'historique Yahoo,
-utiliser la commande suivante à la place.
+Follow the [setup guide](REPRODUCIBILITY.md) in a clean checkout. Run these
+commands from the project folder and open port 8050.
 
 ```bash
-python src/dashboard.py --provider yahoo --view growth-value --period 1y
+bash scripts/run.sh check
+bash scripts/run.sh dashboard
 ```
 
-## Passage de Riyad · 90 secondes
+Keep a second terminal open for the examples below.
 
-**0–20 s.** « On commence par le cas commun du cours. Apple a progressé de 6,48 %
-contre 2,15 % pour le S&P 500 sur l'échantillon pédagogique. L'écart de 4,33
-points correspond à la différence des deux performances. Les deux courbes
-partent de 100 pour rendre leurs trajectoires comparables. »
+## Riyad · dashboard (90 seconds)
 
-**20–45 s.** Choisir **Growth vs Value · Yahoo**, **1Y**, puis **Load comparison**.
-« On compare maintenant Tesla, Berkshire Hathaway et le même indice. Chaque
-courbe utilise les mêmes séances, du premier au dernier cours commun.
-Si Berkshire n'a pas de cours un jour donné, on retire cette date pour les
-trois valeurs. » Lire les dates chargées et les écarts des deux actions.
-Ces deux entreprises illustrent des styles différents sans représenter à elles
-seules toutes les actions de croissance et de valeur.
+Start with **Apple · Sample**. Both lines start at 100. At the end of
+September, Apple is at 106.48 and the S&P 500 is at 102.15. The difference
+between their returns is 4.33 percentage points.
 
-**45–70 s.** Cliquer sur **Drawdown**, puis sur **Daily return**. « Le drawdown
-mesure la perte depuis le dernier sommet. Si le cours passe de 120 à 90,
-il a perdu 25 %. La volatilité mesure la dispersion des rendements. Une action
-qui finit en hausse peut donc avoir subi une forte baisse en chemin. »
+Select **Growth vs Value · Yahoo**, choose **1Y** and click **Load comparison**.
+Read the dates on screen and check which stock beat the index. The dates
+change each time Yahoo's one-year window moves.
 
-**70–90 s.** « Le bouton de chargement appelle la fonction commune de
-`main.py`. Dash conserve le résultat dans `dcc.Store`. Changer le thème ou
-le graphique réutilise ces données. GitHub Actions contrôle le format avec
-Ruff puis relance les tests sur une machine Linux. » Montrer la
-[PR nº 11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11)
-et l'onglet Checks.
+Switch to **Drawdown**. Find the biggest drop and compare it with the return
+over the full year. A stock that falls from 120 to 90 has a drawdown of
+25%, even if it recovers by the last day. Switch to **Daily return** to
+see which sessions had the largest moves.
 
-## Vérifications avant l'oral
+Show how `main.py` builds the result once. Dash keeps it in `dcc.Store`,
+so changing charts or themes doesn't request prices again. Open
+[PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11)
+to show the GitHub Actions checks.
+
+## Jaafar · setup and missing data (60 seconds)
+
+Show the three commands in the [README](../README.md). Setup creates
+`.venv` and installs the packages. The check command runs the tests offline.
+To see the difference between the class sample and Yahoo, compare the
+provider name and the first and last dates in these two runs.
 
 ```bash
-python src/main.py --provider yahoo --view growth-value --period 1y
-python -m ruff check .
-python -m ruff format --check .
-bash scripts/run_tests.sh
-python scripts/check_evidence.py --student Riyadeloula23
+bash scripts/run.sh cli
+bash scripts/run.sh cli --provider yahoo
 ```
 
-En cas d'indisponibilité de Yahoo, revenir à **Apple · Sample** puis cliquer
-sur **Load comparison**. La [capture Yahoo datée](validation/growth-value.png)
-illustre une exécution antérieure. Le mode APPROVED_SAMPLE n'est pas un accès
-Bloomberg en direct.
+Open [the missing data test](../tests/test_missing_data.py). The stock
+has a price on 3 September and the index doesn't. We compare 2 September
+with 4 September for both. The stock gains 10% and the index loses 5%.
+That's a 15-point difference. With just one return, we can't estimate
+sample volatility, so Dash shows **N/A**.
 
-## Questions à savoir traiter
+```bash
+.venv/bin/python -m pytest -q tests/test_missing_data.py
+```
 
-| Question | Réponse attendue |
-|---|---|
-| Pourquoi les mêmes dates ? | Sinon les deux rendements ne portent pas sur la même fenêtre. |
-| Pourquoi la base 100 ? | Les niveaux de prix initiaux d'une action et d'un indice sont différents. |
-| Que signifie +4,33 points ? | Le rendement d'Apple dépasse celui de l'indice de 4,33 points de pourcentage. |
-| Où est appelé Yahoo ? | Dans le fournisseur Yahoo, sélectionné par l'orchestrateur de `main.py`. |
-| Que reçoit le dashboard ? | Le snapshot commun, sans refaire les calculs financiers. |
-| Pourquoi garder un sample ? | Pour reproduire le fonctionnement sans accès Bloomberg ni dépendance réseau. |
-| S'agit-il de Bloomberg LIVE ? | Non. Le mode visible est APPROVED_SAMPLE. |
-| Les dividendes sont-ils inclus ? | Ce sont des rendements sur Close, pas des rendements totaux avec réinvestissement. |
-| Qu'arrive-t-il si Yahoo échoue ? | Une erreur visible, sans remplacement silencieux par des données locales. |
-| Pourquoi ces tests sont-ils hors ligne ? | Pour tester les comportements de façon reproductible malgré les pannes externes. |
-| Pourquoi multiplier par √252 ? | On annualise l'écart-type des rendements journaliers en supposant environ 252 séances et des rendements non corrélés. |
-| Que se passe-t-il avec seulement deux cours ? | Un rendement est disponible. L'écart-type d'échantillon est indéfini, le dashboard affiche N/A. |
+## Questions worth trying
 
-## Modification simple à préparer
+- **Why do we use the same dates?** Otherwise the two returns could cover
+  different periods. Yahoo calls the index `^GSPC`. We use `SP500` internally.
+- **What if a row has no closing price?** The provider rejects the row.
+  The [data notes](../data/README.md) explain how this differs from a day
+  for which one series has no row at all.
+- **Why multiply by √252?** We assume about 252 trading sessions a year and
+  uncorrelated daily returns. Gaps make this an approximation.
+- **Do we count dividends?** We use the closing price without reinvesting
+  dividends.
+- **What if Yahoo is down?** Show the error, select **Apple · Sample**
+  and click **Load comparison**. The [saved Yahoo chart](validation/growth-value.png)
+  is from an earlier run. The offline sample uses classroom data.
 
-Changer un libellé de présentation, expliquer une formule, ou ajouter un test
-pour une donnée invalide. Savoir montrer `git diff` et exécuter la validation.
-
-## Avant de rendre
-
-Suivre [le contrat officiel](04_CHECKPOINTS_AND_EVIDENCE.md) et
-[la revue de livraison](RELEASE_REVIEW.md). Les captures de contributions
-personnelles et les revues doivent correspondre à un travail réellement effectué.
+For a quick live change, try adding a case to the missing data test,
+show `git diff` and run the test again. Check the [submission requirements](04_CHECKPOINTS_AND_EVIDENCE.md)
+and [remaining files](../evidence/STATUS.md) before the presentation.

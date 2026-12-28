@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
-python -m compileall -q src
-python -m pytest -q
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+interpreter=${MARKETPULSE_PYTHON:-python}
+"$interpreter" -m compileall -q src
+exec "$interpreter" -m pytest -q

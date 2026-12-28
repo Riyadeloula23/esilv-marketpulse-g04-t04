@@ -62,7 +62,9 @@ def fetch_bloomberg_prices(canonical_ticker, mode=ACCESS_MODE):
             raise ValueError("Ticker mismatch")
 
         return normalize_reference_series(series)
-    except (KeyError, TypeError) as exc:
+    except KeyError as exc:
+        raise ValueError(f"Missing Bloomberg field {exc.args[0]} for {canonical_ticker}") from exc
+    except TypeError as exc:
         raise ValueError(f"Malformed Bloomberg sample for {canonical_ticker}") from exc
 
 

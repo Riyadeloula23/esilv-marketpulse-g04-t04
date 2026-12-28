@@ -40,9 +40,13 @@ def fetch_yahoo_prices(
     rows = []
 
     for timestamp, row in history.iterrows():
+        try:
+            day = timestamp.strftime("%Y-%m-%d")
+        except (AttributeError, TypeError, ValueError) as exc:
+            raise ValueError(f"Missing or invalid date for {canonical_ticker}") from exc
         rows.append(
             {
-                "date": timestamp.strftime("%Y-%m-%d"),
+                "date": day,
                 "ticker": canonical_ticker,
                 "open": row["Open"],
                 "high": row["High"],
