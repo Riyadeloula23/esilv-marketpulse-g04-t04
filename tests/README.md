@@ -1,30 +1,53 @@
-# Validation
+# Running the tests
 
-Install `requirements.txt` inside a Python 3.12 environment, then run:
+From the project folder on Linux or in Codespaces, run
 
 ```bash
-bash scripts/run_tests.sh
-python -m ruff check .
-python -m ruff format --check .
-python -m pip check
+bash scripts/run.sh setup
+bash scripts/run.sh check
 ```
 
-The Bash helper compiles `src` and runs `python -m pytest -q`.
-The suite also retains the original TD07 executable assertion checks.
+Setup installs the dependencies. After that, the checks run offline.
+To run them separately, activate the environment first.
 
-Coverage includes sample/reference equality, financial formulas and precision,
-alignment, non-mutating chronological sorting, duplicate/invalid dates,
-invalid prices/volumes, Yahoo normalization and failure responses, provider
-selection, terminal/snapshot consistency, execution outside the project directory,
-Dash HTTP endpoints and actual refresh/theme callbacks.
-[Growth vs Value](test_growth_value.py) also checks three-way calendar alignment,
-all five periods, Yahoo symbols, sample volatility, recovery from drawdowns,
-CLI/chart consistency and a partial download failure.
+```bash
+source .venv/bin/activate
+python -m pip check
+python -m ruff check .
+python -m ruff format --check .
+bash scripts/run_tests.sh
+```
 
-The ordinary suite is deterministic and offline. Yahoo tests use controlled
-responses and cannot establish successful external connectivity.
+The last command compiles `src` and runs Pytest, including the TD07 checks.
+The [dashboard tests](test_runtime_regressions.py) send requests to Dash and
+check what happens when the user changes the theme or a download fails.
+The [Growth vs Value tests](test_growth_value.py) cover all five
+periods and check that the dates, chart and terminal results agree.
 
-Run `python scripts/check_yahoo.py` or `python src/main.py --provider yahoo`
-separately for a genuine remote test. Check assessment file completeness with
-`python scripts/check_evidence.py`; that command intentionally fails when
-required evidence is missing.
+## Missing prices
+
+To run just the 13 cases in [test_missing_data.py](test_missing_data.py),
+use the following command after activating the environment.
+
+```bash
+python -m pytest -q tests/test_missing_data.py
+```
+
+We build small tables in memory so the tests can remove a value without
+changing any of the original files.
+
+- One test adds a very low price on a date the index doesn't have.
+  It should have no effect on the return or maximum drawdown.
+- A missing or invalid Yahoo timestamp should produce an error with the
+  ticker. A missing price or volume should also stop the comparison.
+- A missing field in the sample should produce an error naming that field.
+  An empty index series should fail too. Zero volume is valid.
+
+## Checks outside Pytest
+
+Run `python scripts/check_yahoo.py` to make a real request for Apple and the
+S&P 500. The offline tests use fixed responses, so they still run when Yahoo
+is down.
+
+Run `python scripts/check_evidence.py` to list missing checkpoint files.
+This returns exit code 1 if any are missing.

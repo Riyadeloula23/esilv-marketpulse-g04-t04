@@ -1,43 +1,41 @@
-# Checkpoint C — Jaafar Chagaf
+# Checkpoint C · Running the app
 
-## Student
+Jaafar Chagaf · [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10) · G04 / T04
 
-- Name: Jaafar Chagaf
-- GitHub: [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10)
-- Project: MarketPulse — G04 / T04
+## Contribution
 
-## Verified contribution
+In [PR #6](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/6), commit [a20a0bb](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/commit/a20a0bb56acf73bd8ea9122aa9daf29856daf182)
+moved the terminal and dashboard to the same set of results. The branch was
+`feature/jaafar-contributions` and the target was `feature/final-integration`.
 
-- Pull Request: [#6](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/6)
-- Branch: `feature/jaafar-contributions` → `feature/final-integration`
-- Existing commit: [a20a0bb](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/commit/a20a0bb56acf73bd8ea9122aa9daf29856daf182)
-- Work visible in the repository: Application snapshot, dashboard HTTP validation and reproducibility tooling.
+One issue with checking the two views separately is that a new download can
+change the prices between runs. The [consistency test](../../../tests/test_snapshot_consistency.py)
+uses the same sample every time. For Apple, the base 100 line must finish
+at 106.48 when the return is 6.48%. The [import test](../../../tests/test_import_safety.py)
+also checks that importing `main` doesn't print anything.
 
-No submitted review by this account was found in the repository’s PR review records. The review received from Riyad on PR #6 is not a review performed by Jaafar.
+## Clean run
 
-## Main technical difficulty
+The [27 December rerun](../../PROVENANCE.md) used a fresh Linux clone at
+`6b650c5` with the launcher and missing-data changes applied. Setup created
+a new Python 3.12.16 environment. The terminal and Dash both showed a 6.48%
+gain for Apple and 2.15% for the index across 21 common dates.
 
-The terminal and dashboard must use consistent financial results. Snapshot, import-safety and HTTP tests check that integration without duplicating calculations or starting the application during a main-module import.
+```bash
+bash scripts/run.sh setup
+bash scripts/run.sh check
+bash scripts/run.sh dashboard
+```
 
-This description is grounded in the linked contribution. Be ready to explain your own implementation and execution steps during validation.
+Open port 8050 and compare the cards with the terminal output.
+See the [setup guide](../../../docs/REPRODUCIBILITY.md) for the full steps.
 
-## Application evidence
+## Screenshots
 
-The existing runtime captures show Bloomberg stage — APPROVED_SAMPLE, AAPL versus S&P 500, one month and daily frequency. They document the previous application version. Refresh the final application captures after updating to the delivered version.
+- [01_final_market_data.png](01_final_market_data.png) shows the tests and the sample output.
+- [02_dash_dashboard.png](02_dash_dashboard.png) shows both lines and their returns.
+- [03_final_pull_request.png](03_final_pull_request.png) shows PR #6.
+- [04_reproducible_run.png](04_reproducible_run.png) shows the installation and Dash startup.
 
-**Capture to redo:** `04_reproducible_run.png` only displays success messages. Capture the actual clean-environment commands and successful terminal/dashboard run; the current image alone is insufficient.
-
-## Files present
-
-- [01_final_market_data.png](01_final_market_data.png)
-- [02_dash_dashboard.png](02_dash_dashboard.png)
-- [03_final_pull_request.png](03_final_pull_request.png)
-- [04_reproducible_run.png](04_reproducible_run.png)
-
-## Missing required files
-
-None missing by filename. This does not certify screenshot content or final-version freshness.
-
-## Source and capture notes
-
-See [the evidence status](../../STATUS.md), [provenance](../../PROVENANCE.md) and [the official contract](../../../docs/04_CHECKPOINTS_AND_EVIDENCE.md). PR captures taken on 24 December show existing historical GitHub records; no PR, review or contribution was created for these screenshots.
+The terminal and dashboard captures come from an AI-assisted run. The PR
+screenshot records the original contribution.

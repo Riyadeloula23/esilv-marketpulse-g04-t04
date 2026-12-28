@@ -1,29 +1,25 @@
-# Checkpoint A — Jaafar Chagaf
+# Checkpoint A · Linux and Git
 
-## Student
+Jaafar Chagaf · [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10) · G04 / T04
 
-- Name: Jaafar Chagaf
-- GitHub: [@Jaafar1234-LM10](https://github.com/Jaafar1234-LM10)
-- Project: MarketPulse — G04 / T04
+## Finding the merges
 
-## Existing work
+The [TD01 files](../../supplementary/Jaafar1234-LM10/labs) came from
+`Jaafar_Chagaf` at `738eab9`. That branch first went into
+`feature/recover-individual-evidence` at `b842a6e`, then into `main`
+at `47d8caa`.
 
-Earlier personal lab material is preserved in [supplementary/Jaafar1234-LM10/labs](../../supplementary/Jaafar1234-LM10/labs). The required terminal/Git screenshots are still absent. Text logs and notebooks are supporting material, not replacements for the required PNG captures.
+The tricky part was finding both branches in the history. The second one,
+`feature/jaafar-contributions`, went through [PR #6](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/6) at `404d455`.
+Running `git branch --merged main` with both local branches present
+shows that both made it into `main`.
 
-## Required captures to complete
+## Screenshots
 
-Run the actual project and Git commands from your own working environment. Capture terminal execution, repository status/history, and your real branch/merge evidence using the official filenames. If checkpoint A was already accepted elsewhere, confirm that submission with the instructor.
+- [01_terminal_python.png](01_terminal_python.png) shows the project folder and the output of `python3 src/main.py`.
+- [02_git_status_log.png](02_git_status_log.png) shows the working tree and the last few commits.
+- [03_branch_merge.png](03_branch_merge.png) shows the two merge paths.
 
-## Files present
-
-No required PNG capture is present yet.
-
-## Missing required files
-
-- `01_terminal_python.png`
-- `02_git_status_log.png`
-- `03_branch_merge.png`
-
-## Source and capture notes
-
-See [the evidence status](../../STATUS.md), [provenance](../../PROVENANCE.md) and [the official contract](../../../docs/04_CHECKPOINTS_AND_EVIDENCE.md). PR captures taken on 24 December show existing historical GitHub records; no PR, review or contribution was created for these screenshots.
+These screenshots come from an AI-assisted rerun on 27 December 2026 using
+`main` at `d4d8fc0`. The [capture notes](../../PROVENANCE.md) explain how the
+history was checked after the original lab.

@@ -71,3 +71,44 @@ lab session or a certification of personal execution.
 The old B/04 and C/01, C/02, C/04 files were copied byte-for-byte to
 [previous captures](supplementary/Riyadeloula23/previous_captures) with their
 checkpoint prefix. The original Yahoo, PR and peer review records remain intact.
+
+## 27 December 2026 · Checks for Jaafar1234-LM10
+
+These are AI-assisted recovery runs in the project workspace. They provide
+reproducible technical context for Jaafar's existing contributions. Jaafar
+did not operate this terminal. Individual execution, understanding and
+acceptance of recovered evidence remain to be verified. No GitHub identity
+was changed and no review was submitted during these runs.
+
+The verified local mirror included the two existing Jaafar branch tips.
+The first fresh checkout used `main` at `d4d8fc0`. The second used the
+head of PR #11 at `6b650c5` with the launch scripts, provider changes and
+missing-data tests applied locally. The short hash shown is the base commit.
+The temporary patch in C/04 brought those changes into the fresh checkout.
+It is unnecessary when checking out a revision containing the changes.
+
+| Capture | Origin |
+|---|---|
+| A/01, A/02 | Live Bash terminal with the course sample on Python 3.12.16, a clean Git status and history filtered by author. |
+| A/03 | Local tracking branches for `Jaafar_Chagaf` and `feature/jaafar-contributions`. The graphs show the existing merges at `47d8caa` and `404d455`. |
+| B/04 | Yahoo Finance via the new CLI launcher, 21 common observations from 25 November through 24 December 2026. |
+| C/01 | Local dependency, Ruff and offline test checks followed by the approved sample comparison. |
+| C/02 | The running Dash app in Chromium with the light theme, showing the same comparison. |
+| C/04 | Clean checkout and new environment, package checks, CLI output and the server listening on port 8050. |
+
+The terminal images came from xterm.js connected to Bash. All captures were
+saved without editing. Superseded B/04 and C/01, C/02, C/04 are preserved
+byte-for-byte in [previous captures](supplementary/Jaafar1234-LM10/previous_captures).
+The earlier B/03 retrieval and [PR #6](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/6)
+records remain unchanged. B/02 was still missing at the time of this run.
+
+The web upload uses `bash scripts/run.sh` so it also works without the executable bit. The screenshots record the earlier local run of the same launcher.
+
+## 28 December 2026 · Jaafar's review
+
+[02_code_review.png](checkpoint-b/Jaafar1234-LM10/02_code_review.png) shows
+the [review on PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11#pullrequestreview-6531684059) by
+`Jaafar1234-LM10` on commit `6b650c5`. GitHub records it as a comment about
+CI running on both pushes and pull requests. The review wording was drafted
+with AI assistance. The supplied WebP screenshot was converted to PNG at
+1665 × 762 pixels without cropping or annotations. The decoded pixels match.
