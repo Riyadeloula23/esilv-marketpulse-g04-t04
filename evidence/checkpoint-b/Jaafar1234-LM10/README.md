@@ -17,11 +17,13 @@ both series start at 100 on their first common date.
 ## Screenshots
 
 - [01_pull_request.png](01_pull_request.png) shows PR #6.
+- [02_code_review.png](02_code_review.png) shows the comment on [PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11#pullrequestreview-6531684059).
 - [03_yahoo_market_data.png](03_yahoo_market_data.png) shows the Yahoo data.
 - [04_instrument_benchmark.png](04_instrument_benchmark.png) shows the 21 dates the two series shared in the [27 December rerun](../../PROVENANCE.md).
 
 ## Code review
 
-The peer review and its screenshot are still pending. The review on PR #6
-was written by Riyad. This checkpoint calls for a review by Jaafar on a
-teammate's pull request.
+On 28 December, Jaafar [commented on Riyad's CI changes](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11#pullrequestreview-6531684059).
+The workflow runs on pushes to all branches and on pull requests. Pushing
+another commit to a branch with an open PR can trigger both runs. The review
+suggested keeping the pull request checks and limiting push checks to `main`.

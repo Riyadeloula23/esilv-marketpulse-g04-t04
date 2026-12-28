@@ -100,6 +100,15 @@ The terminal images came from xterm.js connected to Bash. All captures were
 saved without editing. Superseded B/04 and C/01, C/02, C/04 are preserved
 byte-for-byte in [previous captures](supplementary/Jaafar1234-LM10/previous_captures).
 The earlier B/03 retrieval and [PR #6](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/6)
-records remain unchanged. B/02 is absent pending a personal review.
+records remain unchanged. B/02 was still missing at the time of this run.
 
 The web upload uses `bash scripts/run.sh` so it also works without the executable bit. The screenshots record the earlier local run of the same launcher.
+
+## 28 December 2026 · Jaafar's review
+
+[02_code_review.png](checkpoint-b/Jaafar1234-LM10/02_code_review.png) shows
+the [review on PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11#pullrequestreview-6531684059) by
+`Jaafar1234-LM10` on commit `6b650c5`. GitHub records it as a comment about
+CI running on both pushes and pull requests. The review wording was drafted
+with AI assistance. The supplied WebP screenshot was converted to PNG at
+1665 × 762 pixels without cropping or annotations. The decoded pixels match.

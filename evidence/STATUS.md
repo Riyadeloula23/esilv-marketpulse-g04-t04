@@ -1,4 +1,4 @@
-# Evidence status — 27 December 2026
+# Evidence status — 28 December 2026
 
 File placement follows [the official contract](../docs/04_CHECKPOINTS_AND_EVIDENCE.md). The repository now has the nine individual checkpoint directories and READMEs.
 
@@ -11,11 +11,12 @@ File placement follows [the official contract](../docs/04_CHECKPOINTS_AND_EVIDEN
 | ACAPIT04 | [B](checkpoint-b/ACAPIT04/README.md) | 4/4 | None by filename |
 | ACAPIT04 | [C](checkpoint-c/ACAPIT04/README.md) | 3/4 | `04_reproducible_run.png` |
 | Jaafar1234-LM10 | [A](checkpoint-a/Jaafar1234-LM10/README.md) | 3/3 | None by filename, see recovery notes |
-| Jaafar1234-LM10 | [B](checkpoint-b/Jaafar1234-LM10/README.md) | 3/4 | `02_code_review.png` |
+| Jaafar1234-LM10 | [B](checkpoint-b/Jaafar1234-LM10/README.md) | 4/4 | None by filename |
 | Jaafar1234-LM10 | [C](checkpoint-c/Jaafar1234-LM10/README.md) | 4/4 | None by filename |
 
-**Five required screenshots remain absent.** Armand needs three foundation
-captures and a clean run. Jaafar needs evidence of a review he performed.
+Jaafar added a [review of PR #11](https://github.com/Riyadeloula23/esilv-marketpulse-g04-t04/pull/11#pullrequestreview-6531684059) on 28 December.
+All 11 required filenames are present for Jaafar and Riyad. The four remaining
+screenshots are Armand's three Git and Linux captures and his clean run.
 
 ## Content checks beyond filenames
 
